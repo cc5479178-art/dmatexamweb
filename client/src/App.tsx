@@ -20,6 +20,8 @@ import RegisterPage from './pages/RegisterPage';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Admin from './pages/Admin';
+import ExamPlayer from './pages/ExamPlayer';
+import ResultPage from './pages/ResultPage';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -29,6 +31,8 @@ export default function App() {
       <Route element={<AdminLayout />}>
         <Route path="admin" element={<Admin />} />
       </Route>
+      {/* The exam player is distraction-free, without the public header and footer. */}
+      <Route path="exam/:attemptId" element={<ExamPlayer />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="dmat-exam" element={<ExamGuide />} />
@@ -50,6 +54,7 @@ export default function App() {
         <Route path="register" element={<RegisterPage />} />
         <Route path="login" element={<Login />} />
         <Route path="dashboard" element={<Dashboard />} />
+        <Route path="results/:attemptId" element={<ResultPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

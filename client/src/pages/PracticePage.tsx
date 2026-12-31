@@ -61,6 +61,7 @@ export default function PracticePage() {
             (diagnostic, topic drills and timed sections) is being reviewed and will appear here when published.
           </p>
           <a href="/#hero-puzzle" className="btn-primary mt-4 !min-h-10 !px-4 !text-sm">Try the free sample</a>
+          <Link to="/mock-tests" className="link mt-3 ml-4 inline-block text-sm">Or take the timed 15-question mini mock →</Link>
         </div>
         <div className="mt-4 rounded-panel border border-dashed border-control p-5 text-sm text-ink-soft">
           <p className="font-bold text-ink">Advertised paper packs are not yet available for purchase.</p>
