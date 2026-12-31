@@ -4,6 +4,7 @@ import { BookOpen, CalendarDays, CheckCircle2, ChevronRight, Flag, Play, RotateC
 import { useAuth } from '../lib/auth';
 import { mockApi } from '../lib/mockApi';
 import { getDashboardData, getLastAttempt, removeBookmark, removeMistake, setDailyGoal } from '../lib/studentData';
+import { getMyEnquiries, type Enquiry } from '../lib/catalog';
 import { CHECKLIST_SEED } from '../data/dashboardDemo';
 import { TEST_DATES } from '../data/exam';
 
@@ -26,9 +27,11 @@ export default function DashboardPage() {
     return CHECKLIST_SEED.map(() => false);
   });
   const [resume, setResume] = useState<{ id: string; status: 'active' | 'submitted' } | null>(null);
+  const [myEnquiries, setMyEnquiries] = useState<Enquiry[]>(() => getMyEnquiries(email));
 
   useEffect(() => {
     setData(getDashboardData(email));
+    setMyEnquiries(getMyEnquiries(email));
   }, [email]);
 
   useEffect(() => {
@@ -61,12 +64,12 @@ export default function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-site px-4 py-8 sm:px-6 lg:px-8">
-      <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-gold/20 px-3 py-1 text-xs font-semibold text-ink">
+      <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-ink">
         Demo workspace. Progress is saved in this browser only, not a production account.
       </p>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">Ready for your next milestone, {firstName}?</h1>
+          <h1 className="font-heading text-2xl font-bold text-ink sm:text-3xl">Ready for your next milestone, {firstName}?</h1>
           <p className="mt-1 text-sm text-ink-soft">Everything below is built from your real activity on this device.</p>
         </div>
         <Link to="/dates" className="btn-secondary !min-h-10 !px-4 !text-sm">
@@ -81,8 +84,8 @@ export default function DashboardPage() {
           { label: 'Mocks taken', value: String(data.mocksTaken), icon: Flag },
           { label: 'Study streak', value: `${data.streak} ${data.streak === 1 ? 'day' : 'days'}`, icon: Target },
         ].map((s) => (
-          <div key={s.label} className="card p-4">
-            <s.icon size={20} strokeWidth={1.75} className="text-spruce" aria-hidden="true" />
+          <div key={s.label} className="panel p-4">
+            <s.icon size={20} strokeWidth={1.75} className="text-navy" aria-hidden="true" />
             <p className="mt-2 font-mono text-2xl font-bold text-ink">{s.value}</p>
             <p className="text-xs text-ink-soft">{s.label}</p>
           </div>
@@ -90,9 +93,9 @@ export default function DashboardPage() {
       </section>
 
       {resume && (
-        <section aria-label="Continue learning" className="mt-6 card flex flex-wrap items-center justify-between gap-4 border-spruce/40 bg-sky/40 p-5">
+        <section aria-label="Continue learning" className="mt-6 card flex flex-wrap items-center justify-between gap-4 border-navy bg-sky p-5">
           <div>
-            <h2 className="font-display text-lg font-bold text-ink">Continue learning</h2>
+            <h2 className="font-heading text-lg font-bold text-ink">Continue learning</h2>
             <p className="mt-1 text-sm text-ink-soft">
               {resume.status === 'active' ? 'Your mini mock is in progress. Your timer and answers are saved.' : 'Your last mini mock is submitted and ready to review.'}
             </p>
@@ -110,9 +113,9 @@ export default function DashboardPage() {
       )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section aria-labelledby="daily-goal" className="card p-5">
+        <section aria-labelledby="daily-goal" className="panel p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="daily-goal" className="font-display text-lg font-bold text-ink">Daily study goal</h2>
+            <h2 id="daily-goal" className="font-heading text-lg font-bold text-ink">Daily study goal</h2>
             <label className="flex items-center gap-2 text-sm text-ink-soft">
               Goal
               <input
@@ -137,7 +140,7 @@ export default function DashboardPage() {
               <span className="font-mono font-bold text-ink">{data.todayCount} / {goal}</span>
             </div>
             <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={todayPct} aria-valuemin={0} aria-valuemax={100} aria-label="Today's goal progress">
-              <div className="h-full rounded-full bg-spruce transition-all" style={{ width: `${todayPct}%` }} />
+              <div className="h-full rounded-full bg-navy transition-all" style={{ width: `${todayPct}%` }} />
             </div>
           </div>
           <div className="mt-5 flex items-end justify-between gap-2" aria-label="Last seven days activity">
@@ -146,7 +149,7 @@ export default function DashboardPage() {
                 <span className="font-mono text-xs text-ink-soft">{d.count || ''}</span>
                 <div className="flex h-20 w-full items-end overflow-hidden rounded-md bg-mist">
                   <div
-                    className={`w-full rounded-md ${d.isToday ? 'bg-spruce' : 'bg-gold'}`}
+                    className={`w-full rounded-md ${d.isToday ? 'bg-navy' : 'bg-gold'}`}
                     style={{ height: `${d.count ? Math.max(12, (d.count / maxWeek) * 100) : 0}%` }}
                   />
                 </div>
@@ -161,8 +164,8 @@ export default function DashboardPage() {
           </p>
         </section>
 
-        <section aria-labelledby="topic-mastery" className="card p-5">
-          <h2 id="topic-mastery" className="font-display text-lg font-bold text-ink">Topic mastery</h2>
+        <section aria-labelledby="topic-mastery" className="panel p-5">
+          <h2 id="topic-mastery" className="font-heading text-lg font-bold text-ink">Topic mastery</h2>
           {data.topics.length === 0 ? (
             <div className="mt-4 rounded-lg border border-dashed border-control p-6 text-center">
               <p className="text-sm text-ink-soft">Complete a mock or answer questions to see topic mastery here.</p>
@@ -177,7 +180,7 @@ export default function DashboardPage() {
                     <span className="font-mono text-ink-soft">{t.correct}/{t.total} correct · {t.percent}%</span>
                   </div>
                   <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={t.percent} aria-valuemin={0} aria-valuemax={100} aria-label={`${t.topic} accuracy`}>
-                    <div className="h-full rounded-full bg-spruce" style={{ width: `${t.percent}%` }} />
+                    <div className="h-full rounded-full bg-navy" style={{ width: `${t.percent}%` }} />
                   </div>
                 </li>
               ))}
@@ -187,10 +190,10 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section aria-labelledby="mistakes" className="card p-5">
+        <section aria-labelledby="mistakes" className="panel p-5">
           <div className="flex items-center justify-between">
-            <h2 id="mistakes" className="font-display text-lg font-bold text-ink">Mistake notebook</h2>
-            {data.mistakes.length > 0 && <span className="rounded-full bg-coral/10 px-2.5 py-0.5 text-xs font-semibold text-coral">{data.mistakes.length} to review</span>}
+            <h2 id="mistakes" className="font-heading text-lg font-bold text-ink">Mistake notebook</h2>
+            {data.mistakes.length > 0 && <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold text-coral">{data.mistakes.length} to review</span>}
           </div>
           {data.mistakes.length === 0 ? (
             <p className="mt-4 rounded-lg border border-dashed border-control p-6 text-center text-sm text-ink-soft">No mistakes yet. Wrong answers from your mocks collect here for targeted retry.</p>
@@ -202,7 +205,7 @@ export default function DashboardPage() {
                   <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{m.prompt}</p>
                   <p className="mt-2 text-xs text-ink-soft">
                     Your answer: <span className="font-semibold text-coral">{m.givenChoice ?? 'Skipped'}</span>
-                    {' · '}Correct: <span className="font-semibold text-spruce">{m.correctChoice}</span>
+                    {' · '}Correct: <span className="font-semibold text-navy">{m.correctChoice}</span>
                   </p>
                   <div className="mt-3 flex gap-2">
                     <Link to="/practice" className="btn-secondary !min-h-9 !px-3 !text-xs">
@@ -225,8 +228,8 @@ export default function DashboardPage() {
           )}
         </section>
 
-        <section aria-labelledby="saved" className="card p-5">
-          <h2 id="saved" className="font-display text-lg font-bold text-ink">Saved questions</h2>
+        <section aria-labelledby="saved" className="panel p-5">
+          <h2 id="saved" className="font-heading text-lg font-bold text-ink">Saved questions</h2>
           {data.bookmarks.length === 0 ? (
             <p className="mt-4 rounded-lg border border-dashed border-control p-6 text-center text-sm text-ink-soft">Tap Save on the question of the day to build your personal library.</p>
           ) : (
@@ -257,8 +260,8 @@ export default function DashboardPage() {
         </section>
       </div>
 
-      <section aria-labelledby="recent" className="card mt-6 p-5">
-        <h2 id="recent" className="font-display text-lg font-bold text-ink">Recent attempts</h2>
+      <section aria-labelledby="recent" className="panel mt-6 p-5">
+        <h2 id="recent" className="font-heading text-lg font-bold text-ink">Recent attempts</h2>
         {data.recent.length === 0 ? (
           <div className="mt-4 rounded-lg border border-dashed border-control p-6 text-center">
             <p className="text-sm text-ink-soft">No attempts yet. Take the free mini mock and it will appear here.</p>
@@ -282,16 +285,59 @@ export default function DashboardPage() {
         )}
       </section>
 
-      <section aria-labelledby="checklist" className="card mt-6 p-5">
-        <h2 id="checklist" className="font-display text-lg font-bold text-ink">Your 4-week starter checklist</h2>
+      <section aria-labelledby="my-enquiries" className="panel mt-6 p-5">
+        <h2 id="my-enquiries" className="font-heading text-lg font-bold text-ink">My waitlist and enquiries</h2>
+        {myEnquiries.length === 0 ? (
+          <div className="mt-4 rounded-lg border border-dashed border-control p-6 text-center">
+            <p className="text-sm text-ink-soft">No enquiries yet. Join a waitlist from any package and it will appear here.</p>
+            <Link to="/packages" className="btn-primary mt-4">Explore packages</Link>
+          </div>
+        ) : (
+          <ul className="mt-4 space-y-3">
+            {myEnquiries.map((e) => (
+              <li key={e.id} className="rounded-lg border border-line p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm font-semibold text-ink">{e.itemTitle}</p>
+                  <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold capitalize text-ink">{e.status}</span>
+                </div>
+                <p className="mt-1 text-xs text-ink-soft">
+                  Sent {new Date(e.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' })}. We will contact you at {e.email}.
+                  No payment has been taken.
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="free-access" className="panel mt-6 p-5">
+        <h2 id="free-access" className="font-heading text-lg font-bold text-ink">Free with your account</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            { to: '/mock-tests', label: 'Free mini mock (15 questions, 25 min)' },
+            { to: '/practice', label: 'Free practice questions and official material' },
+            { to: '/videos', label: 'Free official and independent videos' },
+            { to: '/study-plan', label: 'Four-week study plan' },
+          ].map((f) => (
+            <li key={f.to}>
+              <Link to={f.to} className="flex items-center justify-between rounded-lg border border-line p-3 text-sm font-semibold text-ink transition-colors hover:bg-mist">
+                {f.label} <ChevronRight size={16} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="checklist" className="panel mt-6 p-5">
+        <h2 id="checklist" className="font-heading text-lg font-bold text-ink">Your 4-week starter checklist</h2>
         <p className="mt-1 text-sm text-ink-soft">A simple plan while the full study planner is being built. Saved in this browser.</p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {CHECKLIST_SEED.map((item, i) => (
             <li key={item.id}>
               <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 text-sm">
-                <input type="checkbox" checked={checklist[i]} onChange={() => toggleCheck(i)} className="mt-0.5 h-4 w-4 accent-[#0b5d4b]" />
+                <input type="checkbox" checked={checklist[i]} onChange={() => toggleCheck(i)} className="mt-0.5 h-4 w-4 accent-[#142b45]" />
                 <span className={checklist[i] ? 'text-ink-soft line-through' : 'text-ink'}>
-                  <span className="mr-2 text-xs font-semibold text-spruce">{item.week}</span>
+                  <span className="mr-2 text-xs font-semibold text-navy">{item.week}</span>
                   {item.text}
                 </span>
               </label>
@@ -300,8 +346,8 @@ export default function DashboardPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="library" className="card mt-6 p-5">
-        <h2 id="library" className="font-display text-lg font-bold text-ink">My library</h2>
+      <section aria-labelledby="library" className="panel mt-6 p-5">
+        <h2 id="library" className="font-heading text-lg font-bold text-ink">My library</h2>
         <p className="mt-4 rounded-lg border border-dashed border-control p-6 text-center text-sm text-ink-soft">
           Purchased papers, mocks and lessons will appear here. Nothing is available for purchase in this demo yet.
         </p>

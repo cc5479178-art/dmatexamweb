@@ -1,12 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
-import { PACKAGES, PACKAGE_FEATURE_ROWS, formatPrice } from '../data/packages';
+import { PACKAGE_FEATURE_ROWS, formatPrice } from '../data/packages';
+import { getPackages } from '../lib/catalog';
 import { PackageActionLink } from './PackagesPage';
 import NotFound from './NotFound';
 
 export default function PackageDetail() {
   const { slug } = useParams();
-  const pkg = PACKAGES.find((p) => p.slug === slug);
+  const pkg = getPackages().find((p) => p.slug === slug);
   if (!pkg) return <NotFound />;
 
   return (
@@ -38,8 +39,8 @@ export default function PackageDetail() {
             you will not be charged until the content is approved and available.</p>
           )}
           {pkg.action === 'buy' && (
-            <p>This package's original content is still being reviewed and published. Purchasing is disabled until
-            the content is genuinely available and online payment is active.</p>
+            <p>This package's original content is being prepared. Online payment is not active yet, so send an
+            enquiry and the consultancy will contact you when it is available. No charge is made now.</p>
           )}
           {pkg.action === 'free' && (
             <p>Free for everyone: mini practice, free videos and the study plan. No account or payment needed to explore.</p>
@@ -66,7 +67,7 @@ export default function PackageDetail() {
       </section>
 
       <div className="mt-8 flex flex-wrap gap-4">
-        <PackageActionLink slug={pkg.slug} action={pkg.action} />
+        <PackageActionLink pkg={pkg} />
         <Link to="/packages" className="btn-secondary">All packages</Link>
       </div>
     </div>

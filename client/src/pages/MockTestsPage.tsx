@@ -5,6 +5,7 @@ import { mockApi } from '../lib/mockApi';
 import { useAuth } from '../lib/auth';
 import { setLastAttempt } from '../lib/studentData';
 import { INDEPENDENT_RESOURCES } from '../data/resources';
+import { PaidItemsSection } from '../components/PaidItemsSection';
 
 export default function MockTestsPage() {
   const navigate = useNavigate();
@@ -73,6 +74,15 @@ export default function MockTestsPage() {
           </p>
         </div>
       </section>
+
+      <div className="mt-10">
+        <PaidItemsSection
+          kind="mock"
+          title="Abroad Aspirants paid mock series"
+          intro="Full-length timed mocks created by our faculty, with score analysis and solution review."
+          emptyText="No paid mock series is published yet. Full-length mocks appear here only when every question has a verified answer key and passed review."
+        />
+      </div>
 
       <section className="mt-10" aria-labelledby="external">
         <h2 id="external" className="font-heading text-2xl font-bold">Independent external mocks</h2>
