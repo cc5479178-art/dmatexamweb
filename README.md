@@ -15,6 +15,10 @@ a Master's in Germany.
 
 - **Client:** React 18 + TypeScript + Vite + Tailwind CSS + React Router + Lucide icons
 - **Server:** Node.js + Express + TypeScript + Zod
+- **Deployment (Vercel):** static frontend in `client/dist` plus a serverless catch-all function at
+  `api/[...slug].ts` that delegates every `/api/*` request to the same Express app (`server/src/app.ts`).
+  Local development uses `server/src/index.ts`. Express, cors and zod are root dependencies so Vercel
+  installs them for the function.
 - **Design tokens:** CSS variables in `client/src/index.css` (paper, mist, sky, ink,
   spruce, marigold, signal, line, control)
 - **Type:** Schibsted Grotesk (headings), Atkinson Hyperlegible Next (body),
@@ -50,6 +54,18 @@ Exam facts, dates, centres and official links live in `client/src/data/exam.ts`.
     .ics calendar downloads, eligibility checker, consultancy enquiry form
 - Enquiries API with Zod validation, consent enforcement and per-IP rate limiting
 - 404 page with a small Latin square
+
+## Demo limitations
+
+- Attempts and enquiries use an in-memory store in the serverless function; data resets on cold starts.
+  Production needs Firestore or a KV store before launch.
+- No production authentication or payments yet.
+
+## Tests
+
+```bash
+npm test --prefix server   # 10 tests: question validity, grading, API flow, serverless handler
+```
 
 ## Next build steps
 

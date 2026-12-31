@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
-import { app } from '../index.js';
+import { app } from '../app.js';
 import { BANK_QUESTIONS } from '../data/bank.js';
 
 let server: ReturnType<typeof app.listen>;
