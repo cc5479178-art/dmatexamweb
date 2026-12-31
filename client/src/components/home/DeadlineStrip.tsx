@@ -7,14 +7,14 @@ export function DeadlineStrip() {
   if (!next) return null;
   return (
     <div className="bg-navy-deep px-4 py-2.5 text-center text-sm text-white">
-      Next dMAT: {formatDate(next.testDate)}. Register by {formatDate(next.registerBy)}.{' '}
+      APS India dMAT: {formatDate(next.testDate)} · Registration closes {formatDate(next.registerBy)}.{' '}
       <a
         href={OFFICIAL_LINKS.registration}
         target="_blank"
         rel="noopener noreferrer"
         className="font-bold text-gold underline underline-offset-4 hover:text-white"
       >
-        Register on g.a.s.t. ↗
+        Check official registration ↗
       </a>
       <Link to="/dates" className="ml-3 text-white/70 underline underline-offset-4 hover:text-white">
         All dates

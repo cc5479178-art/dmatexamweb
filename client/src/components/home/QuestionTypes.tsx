@@ -40,6 +40,16 @@ const TABS: TypeTab[] = [
     ],
     mistake: 'Guessing before checking the crossing row and column.',
   },
+  {
+    id: 'gam',
+    label: 'General Academic Module',
+    method: [
+      'Read the passage once for the main idea.',
+      'Answer using only what the passage, table or figure states.',
+      'Eliminate options that go beyond the text.',
+    ],
+    mistake: 'Choosing an answer from outside knowledge instead of the passage.',
+  },
 ];
 
 export function QuestionTypes() {
@@ -92,7 +102,7 @@ export function QuestionTypes() {
       >
         <div className="rounded-panel border border-line bg-mist p-6">
           <p className="text-sm font-bold text-ink-soft">Example</p>
-          <div className="mt-4">{active === 0 ? <FigureExample showAnswer={showAnswer} /> : active === 1 ? <EquationExample showAnswer={showAnswer} /> : <LatinExample showAnswer={showAnswer} />}</div>
+          <div className="mt-4">{active === 0 ? <FigureExample showAnswer={showAnswer} /> : active === 1 ? <EquationExample showAnswer={showAnswer} /> : active === 2 ? <LatinExample showAnswer={showAnswer} /> : <AcademicExample showAnswer={showAnswer} />}</div>
           <button onClick={() => setShowAnswer((v) => !v)} className="btn-secondary mt-5 !min-h-10 !px-4 !text-sm">
             {showAnswer ? 'Hide answer' : 'Show answer'}
           </button>
@@ -157,6 +167,19 @@ function EquationExample({ showAnswer }: { showAnswer: boolean }) {
           Substitute A = 5: 2 × 5 + B = 14, so 10 + B = 14 and <strong>B = 4</strong>.
         </p>
       )}
+    </div>
+  );
+}
+
+function AcademicExample({ showAnswer }: { showAnswer: boolean }) {
+  return (
+    <div>
+      <p className="rounded-control bg-paper p-4 text-sm leading-relaxed">
+        A study of 40 students found that those who practised without written notes completed sectional tests
+        about 20% faster than those who used scratch paper.
+      </p>
+      <p className="mt-3 font-mono text-base">Question: What did the study find about practising without notes?</p>
+      {showAnswer && <p className="mt-3 text-sm">Students who practised without notes finished sectional tests about 20% faster.</p>}
     </div>
   );
 }

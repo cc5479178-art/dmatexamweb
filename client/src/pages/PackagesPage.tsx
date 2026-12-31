@@ -1,6 +1,21 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PACKAGES, formatPrice } from '../data/packages';
+
+const FILTERS = [
+  { value: 'all', label: 'All' },
+  { value: 'recorded', label: 'Recorded' },
+  { value: 'testseries', label: 'Test Series' },
+  { value: 'papers', label: 'Papers' },
+  { value: 'live', label: 'Upcoming Live' },
+] as const;
+
+const CATEGORY: Record<string, string> = {
+  videos: 'recorded',
+  mocks: 'testseries',
+  papers: 'papers',
+  live: 'live',
+};
 
 export function PackageActionLink({ slug, action }: { slug: string; action: 'waitlist' | 'buy' | 'free' }) {
   if (action === 'free') {
@@ -13,14 +28,31 @@ export function PackageActionLink({ slug, action }: { slug: string; action: 'wai
 }
 
 export default function PackagesPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const type = FILTERS.some((f) => f.value === searchParams.get('type')) ? searchParams.get('type')! : 'all';
+  const filtered = type === 'all' ? PACKAGES : PACKAGES.filter((p) => CATEGORY[p.slug] === type);
+
   return (
     <div className="container-site py-12">
       <PageHeader
         title="2027 preparation packages"
         intro="Clear inclusions and honest availability. Packages that need recordings or scheduled sessions are waitlist-only until they exist."
       />
-      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {PACKAGES.map((p) => (
+      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter packages">
+        {FILTERS.map((f) => (
+          <button
+            key={f.value}
+            onClick={() => setSearchParams(f.value === 'all' ? {} : { type: f.value })}
+            aria-pressed={type === f.value}
+            className={`min-h-10 rounded-control px-4 text-sm font-bold ${type === f.value ? 'bg-navy text-white' : 'border border-control bg-paper hover:bg-mist'}`}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 text-sm text-ink-soft" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'package' : 'packages'} shown</p>
+      <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {filtered.map((p) => (
           <article key={p.slug} className="flex flex-col rounded-panel border border-line bg-paper p-6 transition-shadow hover:shadow-menu">
             <h2 className="font-heading text-xl font-bold">{p.name}</h2>
             <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-navy">{formatPrice(p.priceInr)}</p>
