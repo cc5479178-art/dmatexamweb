@@ -143,7 +143,13 @@ export function Header() {
         <nav className="hidden items-center gap-4 xl:flex" aria-label="Main">
           {GROUPS.map((g) => <NavDropdown key={g.label} group={g} />)}
           {DIRECT_LINKS.map((item) => (
-            <NavLink key={item.to} to={item.to} className="text-sm font-medium text-ink hover:text-navy">
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `text-sm font-medium underline-offset-8 hover:text-navy ${isActive ? 'text-navy underline decoration-coral decoration-2' : 'text-ink'}`
+              }
+            >
               {item.label}
             </NavLink>
           ))}

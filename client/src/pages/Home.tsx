@@ -9,7 +9,6 @@ import {
   Play,
   Timer,
 } from 'lucide-react';
-import { DeadlineStrip } from '../components/home/DeadlineStrip';
 import { CampaignCarousel } from '../components/home/CampaignCarousel';
 import { HeroPuzzle } from '../components/home/HeroPuzzle';
 import { ExamTimeline } from '../components/home/ExamTimeline';
@@ -97,7 +96,6 @@ export default function Home() {
 
   return (
     <>
-      <DeadlineStrip />
       <CampaignCarousel />
 
       {/* B. Campaign hero */}
