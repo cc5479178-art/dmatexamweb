@@ -19,6 +19,10 @@ import { EligibilityChecker } from '../components/home/EligibilityChecker';
 import { ConsultancyForm } from '../components/home/ConsultancyForm';
 import { FaqSection, Testimonials } from '../components/home/FaqSection';
 import { SmartImage } from '../components/SmartImage';
+import { LearningPathSelector } from '../components/home/LearningPathSelector';
+import { QuestionOfTheDay } from '../components/home/QuestionOfTheDay';
+import { ResourceDiscovery } from '../components/home/ResourceDiscovery';
+import { RoadToGermany } from '../components/home/RoadToGermany';
 import { PACKAGES, formatPrice } from '../data/packages';
 import { OFFICIAL_LINKS, nextTestDate, formatDate } from '../data/exam';
 import { site } from '../config/site';
@@ -131,9 +135,9 @@ export default function Home() {
 
       {/* C. Course discovery */}
       <Section title="Find the right preparation for you" intro="Four clear paths. Pick the one that matches where you are today.">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex gap-4 overflow-x-auto pb-2 snap-x sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
           {DISCOVERY.map((c) => (
-            <article key={c.title} className="card-hover flex flex-col rounded-panel border border-line bg-paper p-5">
+            <article key={c.title} className="card-hover flex min-w-[260px] snap-start flex-col rounded-panel border border-line bg-paper p-5 sm:min-w-0">
               <span className={`flex h-12 w-12 items-center justify-center rounded-panel ${c.color} text-navy`}>
                 <c.icon size={24} strokeWidth={1.75} aria-hidden="true" />
               </span>
@@ -175,6 +179,10 @@ export default function Home() {
         </Section>
       </section>
 
+      <Section title="Discover your resources" intro="Search official and independent materials by type, topic and language.">
+        <ResourceDiscovery />
+      </Section>
+
       {/* E. Featured packages */}
       <Section title="Explore dMAT 2027 preparation plans" intro="Clear inclusions and honest availability. Waitlist-only when content is not recorded yet.">
         <div className="grid gap-6 md:grid-cols-3">
@@ -195,6 +203,10 @@ export default function Home() {
           ))}
         </div>
         <Link to="/packages" className="link mt-6 inline-block">Compare all plans →</Link>
+      </Section>
+
+      <Section title="Choose your learning path" intro="Three quick questions and we will suggest a realistic next step. No sign-in needed.">
+        <LearningPathSelector />
       </Section>
 
       {/* F. Interactive learning */}
@@ -226,6 +238,26 @@ export default function Home() {
           </div>
         </Section>
       </section>
+
+      <Section title="Practice every day" intro="One reviewed question daily, plus a free way to discover your strengths.">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
+          <QuestionOfTheDay />
+          <div className="rounded-panel border border-line bg-paper p-6">
+            <h3 className="font-heading text-xl font-bold">Discover your strengths</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+              Take the free mini mock and get topic-wise accuracy for Figure Sequences, Mathematical Equations and
+              Latin Squares, with targeted practice suggestions.
+            </p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+              <li>Figure Sequences</li>
+              <li>Mathematical Equations</li>
+              <li>Latin Squares</li>
+            </ul>
+            <Link to="/mock-tests" className="btn-primary mt-4">Take the free mini mock</Link>
+            <p className="mt-3 text-xs text-ink-soft">Practice accuracy only; never an official score or admission prediction.</p>
+          </div>
+        </div>
+      </Section>
 
       {/* G. Videos */}
       <Section title="Learn at your own pace" intro="Free lessons from official and independent publishers. Click to play; nothing auto-plays.">
@@ -263,6 +295,10 @@ export default function Home() {
           )}
         </Section>
       </section>
+
+      <Section title="The road to Germany">
+        <RoadToGermany />
+      </Section>
 
       {/* I. Demo and guidance */}
       <Section title="Not sure where to begin?">

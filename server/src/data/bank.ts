@@ -341,9 +341,15 @@ export const BANK_QUESTIONS: BankQuestion[] = [
 
 export const MINI_MOCK_QUESTION_IDS = BANK_QUESTIONS.map((q) => q.id);
 
-/** Client-safe payload: no answer keys, explanations or verification metadata. */
+/** Client-safe payload for one question: no answer keys or solutions. */
+export function publicQuestion(q: BankQuestion): Omit<BankQuestion, 'correctAnswer' | 'explanation' | 'math' | 'latin'> {
+  const { correctAnswer: _ca, explanation: _ex, math: _m, latin: _l, ...rest } = q;
+  return rest;
+}
+
+/** Client-safe payloads: no answer keys, explanations or verification metadata. */
 export function publicQuestions(): Omit<BankQuestion, 'correctAnswer' | 'explanation' | 'math' | 'latin'>[] {
-  return BANK_QUESTIONS.map(({ correctAnswer: _ca, explanation: _ex, math: _m, latin: _l, ...rest }) => rest);
+  return BANK_QUESTIONS.map(publicQuestion);
 }
 
 export function getQuestion(id: string): BankQuestion | undefined {
