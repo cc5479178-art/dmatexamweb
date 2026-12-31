@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Image } from 'lucide-react';
 
-/** Image with a mist panel fallback. Never renders a broken image icon. */
+/** Image with a branded mist panel fallback. Never renders a broken image icon. */
 export function SmartImage({
   src,
   alt,
@@ -15,8 +16,11 @@ export function SmartImage({
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
-      <div className={`flex items-center justify-center bg-mist text-sm text-ink-soft ${className}`} role="img" aria-label={alt}>
-        Image unavailable
+      <div className={`texture-grid flex items-center justify-center bg-mist ${className}`} role="img" aria-label={alt}>
+        <span className="flex flex-col items-center gap-2 p-6 text-ink-soft">
+          <Image size={28} strokeWidth={1.5} aria-hidden="true" />
+          <span className="text-xs font-bold text-navy">Abroad Aspirants · dMAT Prep 2027</span>
+        </span>
       </div>
     );
   }

@@ -19,7 +19,7 @@ const SLIDES: Slide[] = [
     id: 'newyear',
     headline: 'New Year. New Goals. Germany 2027.',
     subheading: "Make this the year you take the next step towards your Master's.",
-    cta: { label: 'Explore 2027 Offers', to: '/packages' },
+    cta: { label: 'Explore 2027 Plans', to: '/packages' },
     theme: 'bg-navy-deep text-white',
     visual: 'newyear',
   },
