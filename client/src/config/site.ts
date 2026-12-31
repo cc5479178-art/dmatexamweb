@@ -5,14 +5,14 @@
 export const site = {
   brandName: 'Abroad Aspirants Consultancy',
   productLine: "dMAT preparation for Master's in Germany",
-  /** Empty means the built-in SVG mark is used. Paste the client logo link here. */
-  logoUrl: '',
-  phone: '+91 9494998269',
-  phoneHref: 'tel:+919494998269',
+  /** Local copy of the client wordmark, supplied by the client. */
+  logoUrl: '/brand/logo.png',
+  phone: '+91 6305781406',
+  phoneHref: 'tel:+916305781406',
   /** Empty means no WhatsApp button is rendered. Format: 91XXXXXXXXXX */
   whatsapp: '',
-  email: 'admissions@abroadaspirants.in',
-  emailHref: 'mailto:admissions@abroadaspirants.in',
+  email: 'hcskolluru@gmail.com',
+  emailHref: 'mailto:hcskolluru@gmail.com',
   address: [
     '2nd Floor, Hitesh Arcade, Beside Karnataka Bank, Amaravathi Road, Guntur, Andhra Pradesh 522002',
     'Flat 304, Kadamanchi Complex, Beside Neerus, Opp. HP Petrol Pump, Chaitanyapuri, Dilsukhnagar, Hyderabad, Telangana 500060',
@@ -21,9 +21,9 @@ export const site = {
   instagram: '',
   youtube: '',
   linkedin: '',
-  /** { name, photoUrl, bio } once the client supplies them. */
-  founderOrTeacher: null as { name: string; photoUrl: string; bio: string } | null,
+  /** Founder details. Photo and bio stay hidden until supplied. */
+  founderOrTeacher: { name: 'Nagaraju', photoUrl: '', bio: '' },
   services: ['Germany application guidance', 'Profile evaluation', 'University shortlisting'],
-  /** Google accounts allowed into /admin. Empty means admin is disabled. */
-  adminEmails: [] as string[],
+  /** Google accounts allowed into /admin. */
+  adminEmails: ['hcskolluru@gmail.com'],
 };

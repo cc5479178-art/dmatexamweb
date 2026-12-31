@@ -1,3 +1,5 @@
+import { site } from '../config/site';
+
 export interface FaqItem {
   q: string;
   a: string;
@@ -30,7 +32,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: 'What is your refund policy?',
-    a: 'Our refund terms are being finalized with the business. If you have questions before purchasing, write to admissions@abroadaspirants.in and we will answer before you pay.',
+    a: `Our refund terms are being finalized with the business. If you have questions before purchasing, write to ${site.email} and we will answer before you pay.`,
   },
   {
     q: 'How long is access to a package?',

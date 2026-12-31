@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BrandMark } from '../BrandMark';
+import { BrandLockup } from '../BrandMark';
 import { site } from '../../config/site';
 import { DISCLAIMER, OFFICIAL_LINKS } from '../../data/exam';
 
@@ -8,13 +8,7 @@ export function Footer() {
     <footer className="bg-spruce-deep text-white">
       <div className="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <BrandMark size={36} />
-            <span className="leading-tight">
-              <span className="block font-heading text-base font-extrabold">Abroad Aspirants</span>
-              <span className="block text-sm text-white/70">Consultancy</span>
-            </span>
-          </div>
+          <BrandLockup theme="dark" />
           <p className="mt-4 text-sm text-white/70">{site.productLine}</p>
           <address className="mt-4 space-y-2 text-sm not-italic text-white/70">
             <a href={site.phoneHref} className="block hover:text-marigold">

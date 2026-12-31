@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { BrandLockup } from '../BrandMark';
-
 const NAV = [
   { to: '/dmat-exam', label: 'dMAT exam' },
   { to: '/practice', label: 'Practice papers' },
