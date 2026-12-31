@@ -1,146 +1,310 @@
-import { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
-import { LogOut } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { BookOpen, CalendarDays, CheckCircle2, ChevronRight, Flag, Play, RotateCcw, Target, Trash2, TrendingUp } from 'lucide-react';
 import { useAuth } from '../lib/auth';
-import { nextTestDate, formatDate, OFFICIAL_LINKS } from '../data/exam';
-import { TOPIC_PROGRESS_SEED, ATTEMPTS_SEED, CHECKLIST_SEED } from '../data/dashboardDemo';
+import { mockApi } from '../lib/mockApi';
+import { getDashboardData, getLastAttempt, removeBookmark, removeMistake, setDailyGoal } from '../lib/studentData';
+import { CHECKLIST_SEED } from '../data/dashboardDemo';
+import { TEST_DATES } from '../data/exam';
 
-export default function Dashboard() {
-  const { user, logout } = useAuth();
-  const [checklist, setChecklist] = useState<string[]>(() => {
+type DashboardData = ReturnType<typeof getDashboardData>;
+
+export default function DashboardPage() {
+  const { user } = useAuth();
+  const email = user?.email ?? 'student@demo.in';
+  const [data, setData] = useState<DashboardData>(() => getDashboardData(email));
+  const [checklist, setChecklist] = useState<boolean[]>(() => {
     try {
-      const raw = localStorage.getItem(`dmat-demo-checklist-${user?.email ?? 'guest'}`);
-      return raw ? (JSON.parse(raw) as string[]) : CHECKLIST_SEED.map((t) => t.id);
+      const raw = localStorage.getItem(`dmat-demo-checklist-${email}`);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length === CHECKLIST_SEED.length) return parsed;
+      }
     } catch {
-      return CHECKLIST_SEED.map((t) => t.id);
+      /* ignore */
     }
+    return CHECKLIST_SEED.map(() => false);
   });
+  const [resume, setResume] = useState<{ id: string; status: 'active' | 'submitted' } | null>(null);
 
-  if (!user) return <Navigate to="/login" replace />;
+  useEffect(() => {
+    setData(getDashboardData(email));
+  }, [email]);
 
-  const next = nextTestDate();
+  useEffect(() => {
+    const id = getLastAttempt(email);
+    if (!id) {
+      setResume(null);
+      return;
+    }
+    mockApi
+      .getAttempt(id)
+      .then((r) => setResume({ id, status: r.attempt.status }))
+      .catch(() => setResume(null));
+  }, [email, data.recent.length]);
 
-  function toggleTask(id: string) {
-    setChecklist((prev) => {
-      const nextList = prev.includes(id) ? prev.filter((t) => t !== id) : [...prev, id];
-      localStorage.setItem(`dmat-demo-checklist-${user!.email}`, JSON.stringify(nextList));
-      return nextList;
-    });
+  const firstName = user?.name ?? 'there';
+  const nextDate = new Date(`${TEST_DATES[0].testDate}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  const maxWeek = Math.max(1, ...data.week.map((d) => d.count));
+  const goal = data.dailyGoal;
+  const todayPct = goal > 0 ? Math.min(100, Math.round((data.todayCount / goal) * 100)) : 0;
+
+  function refresh() {
+    setData(getDashboardData(email));
+  }
+
+  function toggleCheck(i: number) {
+    const next = checklist.map((v, idx) => (idx === i ? !v : v));
+    setChecklist(next);
+    localStorage.setItem(`dmat-demo-checklist-${email}`, JSON.stringify(next));
   }
 
   return (
-    <div className="container-site py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-site px-4 py-8 sm:px-6 lg:px-8">
+      <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-gold/20 px-3 py-1 text-xs font-semibold text-ink">
+        Demo workspace. Progress is saved in this browser only, not a production account.
+      </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-heading text-3xl font-bold">Welcome back, {user.name.split(' ')[0]}</h1>
-          <p className="mt-1 text-sm text-ink-soft">
-            Demo dashboard · signed in as {user.email} · all data on this page is sample data
-          </p>
+          <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">Ready for your next milestone, {firstName}?</h1>
+          <p className="mt-1 text-sm text-ink-soft">Everything below is built from your real activity on this device.</p>
         </div>
-        <button onClick={logout} className="btn-secondary !min-h-10 !px-4 !text-sm">
-          <LogOut size={16} strokeWidth={1.75} /> Sign out
-        </button>
+        <Link to="/dates" className="btn-secondary !min-h-10 !px-4 !text-sm">
+          <CalendarDays size={16} strokeWidth={1.75} /> Next exam: {nextDate}
+        </Link>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Your statistics" className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { label: 'Questions practiced', value: '42' },
-          { label: 'Accuracy', value: '68%' },
-          { label: 'Mocks taken', value: '2' },
-          { label: 'Day streak', value: '5' },
+          { label: 'Questions completed', value: String(data.questionsCompleted), icon: CheckCircle2 },
+          { label: 'Accuracy', value: data.accuracy === null ? 'Not yet' : `${data.accuracy}%`, icon: TrendingUp },
+          { label: 'Mocks taken', value: String(data.mocksTaken), icon: Flag },
+          { label: 'Study streak', value: `${data.streak} ${data.streak === 1 ? 'day' : 'days'}`, icon: Target },
         ].map((s) => (
-          <div key={s.label} className="rounded-panel border border-line bg-paper p-5">
-            <p className="font-mono text-3xl font-bold tabular-nums text-navy">{s.value}</p>
-            <p className="mt-1 text-sm text-ink-soft">{s.label}</p>
+          <div key={s.label} className="card p-4">
+            <s.icon size={20} strokeWidth={1.75} className="text-spruce" aria-hidden="true" />
+            <p className="mt-2 font-mono text-2xl font-bold text-ink">{s.value}</p>
+            <p className="text-xs text-ink-soft">{s.label}</p>
           </div>
         ))}
+      </section>
+
+      {resume && (
+        <section aria-label="Continue learning" className="mt-6 card flex flex-wrap items-center justify-between gap-4 border-spruce/40 bg-sky/40 p-5">
+          <div>
+            <h2 className="font-display text-lg font-bold text-ink">Continue learning</h2>
+            <p className="mt-1 text-sm text-ink-soft">
+              {resume.status === 'active' ? 'Your mini mock is in progress. Your timer and answers are saved.' : 'Your last mini mock is submitted and ready to review.'}
+            </p>
+          </div>
+          {resume.status === 'active' ? (
+            <Link to={`/exam/${resume.id}`} className="btn-primary">
+              <Play size={16} strokeWidth={1.75} /> Resume mock
+            </Link>
+          ) : (
+            <Link to={`/results/${resume.id}`} className="btn-primary">
+              View results <ChevronRight size={16} strokeWidth={1.75} />
+            </Link>
+          )}
+        </section>
+      )}
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <section aria-labelledby="daily-goal" className="card p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="daily-goal" className="font-display text-lg font-bold text-ink">Daily study goal</h2>
+            <label className="flex items-center gap-2 text-sm text-ink-soft">
+              Goal
+              <input
+                type="number"
+                min={1}
+                max={100}
+                value={goal}
+                onChange={(e) => {
+                  const n = Math.max(1, Math.min(100, Number(e.target.value) || 1));
+                  setDailyGoal(email, n);
+                  refresh();
+                }}
+                className="input !min-h-10 !w-20 text-center"
+                aria-label="Daily question goal"
+              />
+              questions
+            </label>
+          </div>
+          <div className="mt-4">
+            <div className="flex justify-between text-sm">
+              <span className="text-ink-soft">Today</span>
+              <span className="font-mono font-bold text-ink">{data.todayCount} / {goal}</span>
+            </div>
+            <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={todayPct} aria-valuemin={0} aria-valuemax={100} aria-label="Today's goal progress">
+              <div className="h-full rounded-full bg-spruce transition-all" style={{ width: `${todayPct}%` }} />
+            </div>
+          </div>
+          <div className="mt-5 flex items-end justify-between gap-2" aria-label="Last seven days activity">
+            {data.week.map((d) => (
+              <div key={d.key} className="flex flex-1 flex-col items-center gap-1">
+                <span className="font-mono text-xs text-ink-soft">{d.count || ''}</span>
+                <div className="flex h-20 w-full items-end overflow-hidden rounded-md bg-mist">
+                  <div
+                    className={`w-full rounded-md ${d.isToday ? 'bg-spruce' : 'bg-gold'}`}
+                    style={{ height: `${d.count ? Math.max(12, (d.count / maxWeek) * 100) : 0}%` }}
+                  />
+                </div>
+                <span className="text-xs text-ink-soft">{d.label}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-ink-soft">
+            {data.streak > 0
+              ? `${data.streak}-day streak. Keep it gentle: one question counts as a win.`
+              : 'Start today with one question. Missed days are okay, your plan waits for you.'}
+          </p>
+        </section>
+
+        <section aria-labelledby="topic-mastery" className="card p-5">
+          <h2 id="topic-mastery" className="font-display text-lg font-bold text-ink">Topic mastery</h2>
+          {data.topics.length === 0 ? (
+            <div className="mt-4 rounded-lg border border-dashed border-control p-6 text-center">
+              <p className="text-sm text-ink-soft">Complete a mock or answer questions to see topic mastery here.</p>
+              <Link to="/practice" className="btn-primary mt-4">Try a practice question</Link>
+            </div>
+          ) : (
+            <ul className="mt-4 space-y-4">
+              {data.topics.map((t) => (
+                <li key={t.topic}>
+                  <div className="flex justify-between text-sm">
+                    <span className="font-semibold text-ink">{t.topic}</span>
+                    <span className="font-mono text-ink-soft">{t.correct}/{t.total} correct · {t.percent}%</span>
+                  </div>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={t.percent} aria-valuemin={0} aria-valuemax={100} aria-label={`${t.topic} accuracy`}>
+                    <div className="h-full rounded-full bg-spruce" style={{ width: `${t.percent}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        <section aria-labelledby="continue-learning">
-          <h2 id="continue-learning" className="font-heading text-xl font-bold">Continue learning</h2>
-          <div className="mt-4 rounded-panel border border-line bg-mist p-5">
-            <p className="font-bold">Latin Squares · Grid logic drill</p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={60} aria-valuemin={0} aria-valuemax={100}>
-              <div className="h-full bg-coral" style={{ width: '60%' }} />
-            </div>
-            <p className="mt-2 text-sm text-ink-soft">60% complete · next: 10 timed questions</p>
-            <Link to="/practice" className="btn-primary mt-4 !min-h-10 !px-4 !text-sm">Resume practice</Link>
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <section aria-labelledby="mistakes" className="card p-5">
+          <div className="flex items-center justify-between">
+            <h2 id="mistakes" className="font-display text-lg font-bold text-ink">Mistake notebook</h2>
+            {data.mistakes.length > 0 && <span className="rounded-full bg-coral/10 px-2.5 py-0.5 text-xs font-semibold text-coral">{data.mistakes.length} to review</span>}
           </div>
+          {data.mistakes.length === 0 ? (
+            <p className="mt-4 rounded-lg border border-dashed border-control p-6 text-center text-sm text-ink-soft">No mistakes yet. Wrong answers from your mocks collect here for targeted retry.</p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {data.mistakes.map((m) => (
+                <li key={m.id} className="rounded-lg border border-line p-4">
+                  <p className="text-sm font-semibold text-ink">{m.topic}</p>
+                  <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{m.prompt}</p>
+                  <p className="mt-2 text-xs text-ink-soft">
+                    Your answer: <span className="font-semibold text-coral">{m.givenChoice ?? 'Skipped'}</span>
+                    {' · '}Correct: <span className="font-semibold text-spruce">{m.correctChoice}</span>
+                  </p>
+                  <div className="mt-3 flex gap-2">
+                    <Link to="/practice" className="btn-secondary !min-h-9 !px-3 !text-xs">
+                      <RotateCcw size={14} strokeWidth={1.75} /> Retry in practice
+                    </Link>
+                    <button
+                      onClick={() => {
+                        removeMistake(email, m.id);
+                        refresh();
+                      }}
+                      className="btn-secondary !min-h-9 !px-3 !text-xs"
+                      aria-label={`Remove mistake ${m.id}`}
+                    >
+                      <Trash2 size={14} strokeWidth={1.75} /> Remove
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-          <h2 className="mt-8 font-heading text-xl font-bold">Progress by topic</h2>
-          <ul className="mt-4 space-y-3">
-            {TOPIC_PROGRESS_SEED.map((t) => (
-              <li key={t.topic} className="rounded-panel border border-line p-4">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-bold">{t.topic}</span>
-                  <span className="font-mono tabular-nums text-ink-soft">{t.percent}% · {t.correct}/{t.attempted} correct</span>
+        <section aria-labelledby="saved" className="card p-5">
+          <h2 id="saved" className="font-display text-lg font-bold text-ink">Saved questions</h2>
+          {data.bookmarks.length === 0 ? (
+            <p className="mt-4 rounded-lg border border-dashed border-control p-6 text-center text-sm text-ink-soft">Tap Save on the question of the day to build your personal library.</p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {data.bookmarks.map((b) => (
+                <li key={b.id} className="rounded-lg border border-line p-4">
+                  <p className="text-sm font-semibold text-ink">{b.topic}</p>
+                  <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{b.prompt}</p>
+                  <div className="mt-3 flex gap-2">
+                    <Link to="/practice" className="btn-secondary !min-h-9 !px-3 !text-xs">
+                      <BookOpen size={14} strokeWidth={1.75} /> Practise
+                    </Link>
+                    <button
+                      onClick={() => {
+                        removeBookmark(email, b.id);
+                        refresh();
+                      }}
+                      className="btn-secondary !min-h-9 !px-3 !text-xs"
+                      aria-label={`Remove saved question ${b.id}`}
+                    >
+                      <Trash2 size={14} strokeWidth={1.75} /> Remove
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+
+      <section aria-labelledby="recent" className="card mt-6 p-5">
+        <h2 id="recent" className="font-display text-lg font-bold text-ink">Recent attempts</h2>
+        {data.recent.length === 0 ? (
+          <div className="mt-4 rounded-lg border border-dashed border-control p-6 text-center">
+            <p className="text-sm text-ink-soft">No attempts yet. Take the free mini mock and it will appear here.</p>
+            <Link to="/mock-tests" className="btn-primary mt-4">Start free mini mock</Link>
+          </div>
+        ) : (
+          <ul className="mt-4 divide-y divide-line">
+            {data.recent.map((r) => (
+              <li key={r.attemptId} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                <div>
+                  <p className="text-sm font-semibold text-ink">Mini mock attempt</p>
+                  <p className="text-xs text-ink-soft">{new Date(r.submittedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</p>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-line">
-                  <div className="h-full bg-navy" style={{ width: `${t.percent}%` }} />
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-sm font-bold text-ink">{r.score}/{r.total}</span>
+                  <Link to={`/results/${r.attemptId}`} className="btn-secondary !min-h-9 !px-3 !text-xs">Review</Link>
                 </div>
               </li>
             ))}
           </ul>
-        </section>
+        )}
+      </section>
 
-        <div>
-          <section aria-labelledby="next-exam">
-            <h2 id="next-exam" className="font-heading text-xl font-bold">Your next test date</h2>
-            {next ? (
-              <div className="mt-4 rounded-panel bg-sky p-5">
-                <p className="font-mono text-xl font-bold tabular-nums">{formatDate(next.testDate)}</p>
-                <p className="mt-1 text-sm">Register by {formatDate(next.registerBy)} on the official portal.</p>
-                <a href={OFFICIAL_LINKS.registration} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block text-sm">
-                  Register on g.a.s.t. ↗
-                </a>
-              </div>
-            ) : (
-              <p className="mt-4 text-ink-soft">No upcoming sittings published right now. Check the official site.</p>
-            )}
-          </section>
-
-          <section aria-labelledby="attempts" className="mt-8">
-            <h2 id="attempts" className="font-heading text-xl font-bold">Recent practice attempts</h2>
-            <ul className="mt-4 divide-y divide-line rounded-panel border border-line">
-              {ATTEMPTS_SEED.map((a) => (
-                <li key={a.id} className="flex items-center justify-between gap-3 p-4 text-sm">
-                  <span className="font-bold">{a.name}</span>
-                  <span className="font-mono tabular-nums">{a.score}/{a.total} · {a.date}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-xs text-ink-soft">Practice results only, never official dMAT scores.</p>
-          </section>
-
-          <section aria-labelledby="purchases" className="mt-8">
-            <h2 id="purchases" className="font-heading text-xl font-bold">Your library</h2>
-            <div className="mt-4 rounded-panel border border-dashed border-control p-5 text-sm text-ink-soft">
-              No purchases yet. <Link to="/packages" className="link">Browse packages →</Link>
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <section aria-labelledby="checklist" className="mt-10">
-        <h2 id="checklist" className="font-heading text-xl font-bold">Your 4-week checklist</h2>
-        <p className="mt-1 text-sm text-ink-soft">Saved in this browser for the demo account.</p>
-        <ul className="mt-4 grid gap-2 md:grid-cols-2">
-          {CHECKLIST_SEED.map((task) => {
-            const done = checklist.includes(task.id);
-            return (
-              <li key={task.id}>
-                <label className={`flex cursor-pointer items-start gap-3 rounded-panel border p-4 ${done ? 'border-navy bg-mist' : 'border-line bg-paper'}`}>
-                  <input type="checkbox" checked={done} onChange={() => toggleTask(task.id)} className="mt-1 h-5 w-5 accent-coral" />
-                  <span>
-                    <span className={`block text-sm font-bold ${done ? 'line-through text-ink-soft' : ''}`}>{task.week}</span>
-                    <span className="block text-sm text-ink-soft">{task.text}</span>
-                  </span>
-                </label>
-              </li>
-            );
-          })}
+      <section aria-labelledby="checklist" className="card mt-6 p-5">
+        <h2 id="checklist" className="font-display text-lg font-bold text-ink">Your 4-week starter checklist</h2>
+        <p className="mt-1 text-sm text-ink-soft">A simple plan while the full study planner is being built. Saved in this browser.</p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {CHECKLIST_SEED.map((item, i) => (
+            <li key={item.id}>
+              <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 text-sm">
+                <input type="checkbox" checked={checklist[i]} onChange={() => toggleCheck(i)} className="mt-0.5 h-4 w-4 accent-[#0b5d4b]" />
+                <span className={checklist[i] ? 'text-ink-soft line-through' : 'text-ink'}>
+                  <span className="mr-2 text-xs font-semibold text-spruce">{item.week}</span>
+                  {item.text}
+                </span>
+              </label>
+            </li>
+          ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="library" className="card mt-6 p-5">
+        <h2 id="library" className="font-display text-lg font-bold text-ink">My library</h2>
+        <p className="mt-4 rounded-lg border border-dashed border-control p-6 text-center text-sm text-ink-soft">
+          Purchased papers, mocks and lessons will appear here. Nothing is available for purchase in this demo yet.
+        </p>
       </section>
     </div>
   );

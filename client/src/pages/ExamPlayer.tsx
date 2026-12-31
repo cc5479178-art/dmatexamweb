@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Flag } from 'lucide-react';
 import { mockApi, type AttemptPayload } from '../lib/mockApi';
+import { useAuth } from '../lib/auth';
+import { setLastAttempt } from '../lib/studentData';
 import { Shape, ShapeMatrix, ShapeSequence } from '../components/Shape';
 
 const TOPIC_LABELS: Record<string, string> = {
@@ -29,6 +31,8 @@ export default function ExamPlayer() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const submittingRef = useRef(false);
+  const { user } = useAuth();
+  const email = user?.email ?? 'guest';
 
   useEffect(() => {
     if (!attemptId) return;
@@ -43,9 +47,10 @@ export default function ExamPlayer() {
         setAnswers(a.answers);
         setFlags(a.flags);
         setRemainingMs(a.deadline - Date.now());
+        setLastAttempt(email, a.attemptId);
       })
       .catch((e) => setError(e.message));
-  }, [attemptId, navigate]);
+  }, [attemptId, navigate, email]);
 
   const doSubmit = useCallback(async () => {
     if (!attemptId || submittingRef.current) return;

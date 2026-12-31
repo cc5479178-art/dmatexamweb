@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { mockApi } from '../lib/mockApi';
+import { useAuth } from '../lib/auth';
+import { setLastAttempt } from '../lib/studentData';
 import { INDEPENDENT_RESOURCES } from '../data/resources';
 
 export default function MockTestsPage() {
   const navigate = useNavigate();
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { user } = useAuth();
   const externalMocks = INDEPENDENT_RESOURCES.filter((r) => r.kind === 'mock');
 
   async function startMiniMock() {
@@ -15,6 +18,7 @@ export default function MockTestsPage() {
     setError(null);
     try {
       const { attempt } = await mockApi.startAttempt();
+      setLastAttempt(user?.email ?? 'guest', attempt.attemptId);
       navigate(`/exam/${attempt.attemptId}`);
     } catch (e) {
       setError((e as Error).message);

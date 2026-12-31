@@ -32,6 +32,7 @@ export interface MockResult {
   perQuestion: {
     id: string;
     topic: string;
+    prompt: string;
     correctAnswer: number;
     correctChoice: string;
     givenAnswer: number | null;

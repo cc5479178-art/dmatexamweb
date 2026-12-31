@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { mockApi, type MockResult } from '../lib/mockApi';
+import { useAuth } from '../lib/auth';
+import { recordMockResult } from '../lib/studentData';
 
 const TOPIC_LABELS: Record<string, string> = {
   'figure-sequences': 'Figure Sequences',
@@ -14,6 +16,11 @@ export default function ResultPage() {
   const [result, setResult] = useState<MockResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (result && user) recordMockResult(user.email, result);
+  }, [result, user]);
 
   useEffect(() => {
     if (!attemptId) return;
