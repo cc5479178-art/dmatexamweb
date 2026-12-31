@@ -16,6 +16,7 @@ export default {
         'coral-dark': 'var(--coral-dark)',
         gold: 'var(--gold)',
         signal: 'var(--signal)',
+        success: 'var(--success)',
         line: 'var(--line)',
         control: 'var(--control)',
       },

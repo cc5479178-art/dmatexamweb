@@ -7,6 +7,7 @@ import {
   updateCampaign,
   type Campaign,
 } from '../../lib/campaigns';
+import { Badge, type BadgeVariant } from '../ui/Badge';
 
 const EMPTY = { headline: '', offerText: '', link: '/packages', startDate: '2027-01-01', endDate: '2027-01-10', status: 'draft' as 'draft' | 'active' };
 
@@ -14,12 +15,12 @@ function todayISO(): string {
   return new Date().toLocaleDateString('en-CA');
 }
 
-function campaignState(c: Campaign): { label: string; className: string } {
+function campaignState(c: Campaign): { label: string; variant: BadgeVariant } {
   const today = todayISO();
-  if (c.status === 'draft') return { label: 'Draft · hidden', className: 'bg-mist text-ink' };
-  if (today < c.startDate) return { label: 'Scheduled', className: 'bg-sky text-navy' };
-  if (today > c.endDate) return { label: 'Expired · hidden', className: 'bg-mist text-ink' };
-  return { label: 'Active · shown in top strip', className: 'bg-gold text-ink' };
+  if (c.status === 'draft') return { label: 'Draft · hidden', variant: 'neutral' };
+  if (today < c.startDate) return { label: 'Scheduled', variant: 'info' };
+  if (today > c.endDate) return { label: 'Expired · hidden', variant: 'neutral' };
+  return { label: 'Active · shown in top strip', variant: 'success' };
 }
 
 export function CampaignManager({ onChanged }: { onChanged: () => void }) {
@@ -129,7 +130,7 @@ export function CampaignManager({ onChanged }: { onChanged: () => void }) {
                   <p className="mt-1 text-sm text-ink-soft">{c.offerText} · {c.link}</p>
                   <p className="mt-1 text-xs text-ink-soft">{c.startDate} to {c.endDate}</p>
                 </div>
-                <span className={`rounded-control px-2.5 py-1 text-xs font-bold ${state.className}`}>{state.label}</span>
+                <Badge variant={state.variant}>{state.label}</Badge>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
