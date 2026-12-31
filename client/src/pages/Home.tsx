@@ -29,24 +29,23 @@ export default function Home() {
     <>
       <DeadlineStrip />
 
-      {/* Hero: mobile order is H1, puzzle, then text */}
-      <section className="texture-grid border-b border-line">
-        <div className="container-site grid gap-8 py-12 lg:grid-cols-2 lg:gap-12 lg:py-20">
-          <div className="lg:col-start-1 lg:row-start-1">
-            <h1>The dMAT gives you 75 seconds a question. Try one.</h1>
-          </div>
-          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <HeroPuzzle />
-          </div>
-          <div className="lg:col-start-1 lg:row-start-2">
-            <p className="max-w-[65ch] text-lg leading-relaxed text-ink-soft">
-              Practise original exam-style papers, take timed mocks and learn each question type step by
-              step, for your Master&apos;s in Germany.
+      {/* Hero: grouped copy on the left, compact labelled puzzle preview on the right */}
+      <section className="border-b border-line">
+        <div className="container-site grid gap-10 py-12 lg:grid-cols-2 lg:items-start lg:gap-12 lg:py-16">
+          <div>
+            <p className="mb-4 inline-block border-l-4 border-gold pl-3 text-sm font-bold text-navy">dMAT preparation 2027</p>
+            <h1>Your Master&apos;s in Germany starts with smarter dMAT preparation.</h1>
+            <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink-soft">
+              Learn the question types, practise original papers and improve with timed mocks and step-by-step
+              explanations.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-5">
-              <Link to="/mock-tests" className="btn-primary">Take the free mock</Link>
-              <Link to="/packages" className="link">See packages</Link>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <Link to="/mock-tests" className="btn-primary">Start Free Mock</Link>
+              <Link to="/packages" className="btn-secondary">Explore 2027 Packages</Link>
             </div>
+          </div>
+          <div id="hero-puzzle" className="w-full max-w-md lg:justify-self-end">
+            <HeroPuzzle />
           </div>
         </div>
       </section>

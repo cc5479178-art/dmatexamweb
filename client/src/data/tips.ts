@@ -13,7 +13,7 @@ export const TIPS: Tip[] = [
   {
     id: '75-seconds',
     title: 'Leave a hard question at 75 seconds',
-    body: 'Each question gives you about 75 seconds. If a question is not moving after that, flag it and move on. You can return if time remains at the end. Spending too long on one question costs you every question after it, and wrong answers cost nothing.',
+    body: 'In the Core Module, each question gives you about 75 seconds on average (20 tasks in 25 minutes). If a question is not moving after that, flag it and move on. You can return if time remains at the end. Spending too long on one question costs you every question after it, and wrong answers cost nothing.',
   },
   {
     id: 'answer-all',

@@ -74,7 +74,7 @@ export const EXAM_FACTS: ExamFact[] = [
     id: 'eligibility',
     label: 'Who needs it for APS India',
     value:
-      "Applicants for a German Master's starting summer semester 2027 or later whose bachelor's degree is in Engineering; Commerce, Accounting, Finance, Economics; or Business / Management. Exceptions exist, so always check the official FAQ.",
+      "Applicants for a German Master's starting summer semester 2027 or later whose bachelor's degree is in Engineering/Technology; Commerce, Accounting, Finance, Economics; Business/Management; or Tourism/Travel/Hospitality, including applicable integrated degrees. Exceptions and transitional arrangements apply, so always check the official APS guidance for your exact case.",
     sourceUrl: OFFICIAL_LINKS.aps,
   },
   {

@@ -17,7 +17,7 @@ export function EligibilityChecker() {
       setResult('not');
     } else if (intake === 'before') {
       setResult('not');
-    } else if (['engineering', 'commerce', 'business'].includes(degree) && intake === 'summer2027plus') {
+    } else if (['engineering', 'commerce', 'business', 'tourism'].includes(degree) && intake === 'summer2027plus') {
       setResult('need');
     } else {
       setResult('check');
@@ -34,6 +34,7 @@ export function EligibilityChecker() {
             <option value="engineering">Engineering and Technology</option>
             <option value="commerce">Commerce, Accounting, Finance, Economics</option>
             <option value="business">Business and Management</option>
+            <option value="tourism">Tourism, Travel and Hospitality</option>
             <option value="other">Another field (science, arts, medicine, law...)</option>
           </select>
         </div>
@@ -58,6 +59,10 @@ export function EligibilityChecker() {
         <button onClick={check} disabled={!degree || !intake || !aps} className="btn-primary">
           Check my situation
         </button>
+        <p className="text-sm text-ink-soft">
+          Advisory only. Transitional exemptions and integrated degrees can change the outcome; APS India makes
+          the final decision.
+        </p>
       </div>
       <div aria-live="polite">
         {result === 'need' && (

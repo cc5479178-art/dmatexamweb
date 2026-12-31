@@ -10,14 +10,14 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
 
   if (user) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={user.role === 'admin' ? '/admin' : '/dashboard'} replace />;
   }
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
     const result = login(email, password);
-    if (result.ok) {
-      navigate('/dashboard');
+    if (result.ok && result.user) {
+      navigate(result.user.role === 'admin' ? '/admin' : '/dashboard');
     } else {
       setError(result.error ?? 'Login failed.');
     }

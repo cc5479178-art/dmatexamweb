@@ -24,7 +24,7 @@ export default {
         mono: ['"Atkinson Hyperlegible Mono"', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
-        site: '1200px',
+        site: '1240px',
       },
       boxShadow: {
         menu: '0 12px 32px rgb(16 35 31 / .14)',
