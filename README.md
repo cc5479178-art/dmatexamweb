@@ -1,17 +1,24 @@
 # dMAT Prep by Abroad Aspirants
 
-Independent dMAT preparation platform — Phase 1 foundation build (demo).
+dMAT preparation platform for Abroad Aspirants Consultancy. Original exam-style
+practice, timed mocks and step by step lessons for Indian graduates applying for
+a Master's in Germany.
 
-> **Disclaimer:** Independent dMAT preparation resource. Exam administration and APS verification are
-> handled by the relevant official organisations. Requirements can change; always consult official sources.
+> **Disclaimer:** Independent preparation service. Not affiliated with or endorsed
+> by g.a.s.t., TestDaF-Institut, DAAD or APS India.
 >
-> This is a **demo build**. Prices shown are illustrative proposals, purchases are disabled, and the
-> diagnostic uses in-memory storage. Not production-ready.
+> This is a demo build in phased delivery. Online payment is not active, accounts
+> are not enabled, and several routes resolve to the 404 page until their build
+> step lands.
 
 ## Stack
 
-- **Client:** React 18 + TypeScript + Vite + Tailwind CSS + React Router
-- **Server:** Node.js + Express + TypeScript + Zod (diagnostic quiz API, server-side grading)
+- **Client:** React 18 + TypeScript + Vite + Tailwind CSS + React Router + Lucide icons
+- **Server:** Node.js + Express + TypeScript + Zod
+- **Design tokens:** CSS variables in `client/src/index.css` (paper, mist, sky, ink,
+  spruce, marigold, signal, line, control)
+- **Type:** Schibsted Grotesk (headings), Atkinson Hyperlegible Next (body),
+  Atkinson Hyperlegible Mono (timers, scores)
 
 ## Quick start
 
@@ -22,46 +29,40 @@ npm install --prefix client
 npm run dev                  # client on :5173, API on :4000 (proxied at /api)
 ```
 
-## What Phase 1 includes
+## Client configuration
 
-- Design system: brand palette (navy/coral/gold/paper), Manrope + Inter typography, accessible
-  components (buttons, cards, forms, accordions), skip link, focus rings, reduced-motion support
-- Routing skeleton for all public routes (stub pages clearly marked as Phase 1 placeholders)
-- Home page: hero, exam-at-a-glance, practice topics, proposed packages (labeled demo), four-week
-  plan, FAQ, CTA, footer with disclaimer
-- Exam guide (`/exam`): source-driven facts with source URLs and last-reviewed dates, upcoming test
-  dates (auto-hidden when expired), official links, FAQs
-- Free diagnostic (`/practice`): 12 original questions (3 per topic) with a real Express API —
-  server-side grading, idempotent submission, per-topic breakdown and answer explanations.
-  Visual questions (figure matrices, Latin squares) render as original accessible SVG.
+Edit `client/src/config/site.ts` before launch: logo, phone, WhatsApp, email,
+addresses, services, admin emails. Empty values hide the matching element.
+Exam facts, dates, centres and official links live in `client/src/data/exam.ts`.
 
-## Diagnostic API
+## Current state (steps 1-2 delivered)
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/api/diagnostic/questions` | Questions without answer keys |
-| POST | `/api/diagnostic/attempts` | Start an attempt |
-| POST | `/api/diagnostic/attempts/:id/submit` | Submit answers, graded server-side (idempotent) |
-| GET | `/api/diagnostic/attempts/:id/result` | Fetch a graded result |
+- Design system rework: new tokens, fonts, brand mark and favicon
+- Header with sticky scroll state and full-height mobile menu; footer with the
+  required independence disclaimer
+- Home page with all sixteen sections, including:
+  - Deadline strip computed in Asia/Kolkata, auto-hides when no sitting remains
+  - Working hero Latin square puzzle (answer A) with a 75 second ring that starts
+    on first tap, staggered solve animation, explanation and time taken
+  - Follow-up equation puzzle (A = 10, B = 16, C = 17) with keypad inputs
+  - Interactive exam timeline, question-type tabs, filterable paper list,
+    click-to-load video player, package comparison table with suggestion helper,
+    .ics calendar downloads, eligibility checker, consultancy enquiry form
+- Enquiries API with Zod validation, consent enforcement and per-IP rate limiting
+- 404 page with a small Latin square
 
-Attempts are stored **in memory only** (demo mode) — restarting the server clears them. Replace with
-Firestore before production.
+## Next build steps
 
-## Configuration
-
-See `.env.example` files. No secrets are committed.
-
-## Roadmap (later phases)
-
-- Authentication (Firebase Auth), student dashboard, course player
-- Full mock exam engine (section timers, question navigator, transactional grading)
-- Razorpay test-mode checkout, orders, entitlements
-- Admin CMS (courses, questions, products, orders, enquiries, audit log)
-- Firebase security rules, tests, SEO/structured data, deployment guide
+1. Seeded question generators with automated tests (Latin squares, equations,
+   figure sequences, academic passages)
+2. Exam player with server-owned clock, autosave, resume and results with heatmap
+3. Practice library, mock tests, videos, tips, dates, eligibility and packages pages
+4. Sign-in (Firebase), dashboard, Razorpay test-mode checkout, admin CMS
+5. Legal pages, SEO, accessibility and performance polish
 
 ## Official sources
 
 - https://www.d-mat.de/en/dmat-in-india/
-- https://aps-india.de/dmat/
-- https://www.d-mat.de/en/this-is-how-the-dmat-is-structured/
 - https://www.d-mat.de/en/faq-graduate-students-india/
+- https://www.gast.de/portal/center-search/center-search/dmat/exams/worldwide?lang=en
+- https://aps-india.de/dmat/

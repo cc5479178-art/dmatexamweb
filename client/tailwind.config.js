@@ -4,37 +4,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#142B45',
-        deepnavy: '#0B1B30',
-        coral: {
-          DEFAULT: '#C84236',
-          hover: '#A93229',
-        },
-        gold: '#E5B749',
-        paper: '#F8F6F1',
-        body: '#15283B',
-        muted: '#526477',
-        border: '#DCE3E9',
-        success: {
-          DEFAULT: '#16704A',
-          bg: '#EAF6EF',
-        },
-        warning: {
-          DEFAULT: '#92560A',
-          bg: '#FFF3D8',
-        },
-        error: {
-          DEFAULT: '#B42318',
-          bg: '#FDECEA',
-        },
-        focus: '#1B64B3',
+        paper: 'var(--paper)',
+        mist: 'var(--mist)',
+        sky: 'var(--sky)',
+        ink: 'var(--ink)',
+        'ink-soft': 'var(--ink-soft)',
+        spruce: 'var(--spruce)',
+        'spruce-deep': 'var(--spruce-deep)',
+        marigold: 'var(--marigold)',
+        signal: 'var(--signal)',
+        line: 'var(--line)',
+        control: 'var(--control)',
       },
       fontFamily: {
-        heading: ['Manrope', 'system-ui', 'sans-serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        heading: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
+        body: ['"Atkinson Hyperlegible Next"', 'system-ui', 'sans-serif'],
+        mono: ['"Atkinson Hyperlegible Mono"', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
-        site: '1280px',
+        site: '1200px',
+      },
+      boxShadow: {
+        menu: '0 12px 32px rgb(16 35 31 / .14)',
+      },
+      borderRadius: {
+        control: '6px',
+        panel: '10px',
       },
     },
   },

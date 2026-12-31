@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import { diagnosticRouter } from './routes/diagnostic.js';
+import { enquiriesRouter } from './routes/enquiries.js';
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 4000);
@@ -12,7 +12,7 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', mode: 'demo' });
 });
 
-app.use('/api/diagnostic', diagnosticRouter);
+app.use('/api/enquiries', enquiriesRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' });

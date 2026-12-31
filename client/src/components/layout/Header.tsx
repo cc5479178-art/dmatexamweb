@@ -1,96 +1,99 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-
+import { Menu, X } from 'lucide-react';
+import { BrandLockup } from '../BrandMark';
 const NAV = [
-  { to: '/exam', label: 'Exam & Syllabus' },
-  { to: '/courses', label: 'Courses' },
-  { to: '/mock-tests', label: 'Mock Tests' },
-  { to: '/resources', label: 'Free Resources' },
-  { to: '/about', label: 'About' },
+  { to: '/dmat-exam', label: 'dMAT exam' },
+  { to: '/practice', label: 'Practice papers' },
+  { to: '/mock-tests', label: 'Mock tests' },
+  { to: '/videos', label: 'Videos' },
+  { to: '/packages', label: 'Packages' },
+  { to: '/tips', label: 'Tips' },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <>
-      <div className="bg-deepnavy px-5 py-2 text-center text-xs text-white md:text-sm">
-        Planning your Master&apos;s in Germany?{' '}
-        <Link to="/exam" className="font-semibold text-gold underline underline-offset-2 hover:text-white">
-          Read the latest official exam update
+    <header
+      className={`sticky top-0 z-40 bg-paper ${scrolled ? 'border-b border-line' : 'border-b border-transparent'}`}
+    >
+      <div className="container-site flex h-[68px] items-center justify-between gap-4">
+        <Link to="/" aria-label="Abroad Aspirants Consultancy, home" onClick={() => setOpen(false)}>
+          <BrandLockup />
         </Link>
-      </div>
-      <header className="sticky top-0 z-40 border-b border-border bg-white">
-        <div className="container-site flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2" aria-label="dMAT Prep by Abroad Aspirants — home">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ink font-heading text-lg font-800 font-bold text-gold">
-              d
-            </span>
-            <span className="font-heading text-lg font-extrabold tracking-tight text-ink">
-              dMAT Prep <span className="font-medium text-muted">by Abroad Aspirants</span>
-            </span>
+        <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
+          {NAV.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `text-[15px] font-medium transition-colors hover:text-spruce ${isActive ? 'text-spruce' : 'text-ink'}`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="hidden items-center gap-4 xl:flex">
+          <Link to="/login" className="text-[15px] font-bold text-spruce hover:text-spruce-deep">
+            Log in
           </Link>
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `text-sm font-medium transition-colors hover:text-coral ${isActive ? 'text-coral' : 'text-body'}`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="hidden items-center gap-3 lg:flex">
-            <Link to="/login" className="text-sm font-medium text-ink hover:text-coral">
-              Sign in
-            </Link>
-            <Link to="/practice" className="btn-primary !h-10 !px-4">
-              Start free practice
-            </Link>
-          </div>
-          <button
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-border lg:hidden"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-label="Toggle navigation menu"
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              {open ? (
-                <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              ) : (
-                <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              )}
-            </svg>
-          </button>
+          <Link to="/mock-tests" className="btn-primary !min-h-11 !px-4 !text-[15px]">
+            Take the free mock
+          </Link>
         </div>
-        {open && (
-          <nav className="border-t border-border bg-white px-5 py-4 lg:hidden" aria-label="Mobile navigation">
-            <ul className="flex flex-col gap-1">
-              {NAV.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-lg px-3 py-3 text-sm font-medium text-body hover:bg-paper"
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
-              <li className="mt-2 flex flex-col gap-2 border-t border-border pt-4">
-                <Link to="/login" onClick={() => setOpen(false)} className="btn-secondary">
-                  Sign in
-                </Link>
-                <Link to="/practice" onClick={() => setOpen(false)} className="btn-primary">
-                  Start free practice
-                </Link>
+        <button
+          className="flex h-12 w-12 items-center justify-center rounded-control text-ink xl:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+        >
+          {open ? <X size={24} strokeWidth={1.75} /> : <Menu size={24} strokeWidth={1.75} />}
+        </button>
+      </div>
+      {open && (
+        <nav
+          className="fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-paper xl:hidden"
+          aria-label="Mobile"
+        >
+          <ul className="container-site flex flex-col py-4">
+            {NAV.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-12 items-center border-b border-line text-lg font-medium text-ink"
+                >
+                  {item.label}
+                </NavLink>
               </li>
-            </ul>
-          </nav>
-        )}
-      </header>
-    </>
+            ))}
+            <li>
+              <Link
+                to="/login"
+                onClick={() => setOpen(false)}
+                className="flex min-h-12 items-center border-b border-line text-lg font-medium text-ink"
+              >
+                Log in
+              </Link>
+            </li>
+            <li className="pt-4">
+              <Link to="/mock-tests" onClick={() => setOpen(false)} className="btn-primary w-full">
+                Take the free mock
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      )}
+    </header>
   );
 }
