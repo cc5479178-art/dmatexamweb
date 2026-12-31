@@ -38,7 +38,7 @@ function Player({ video }: { video: Video }) {
     <button onClick={() => setPlaying(true)} className="group relative block w-full" aria-label={`Play video: ${video.title}`}>
       <Thumb video={video} className="aspect-video w-full rounded-panel object-cover" />
       <span className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-marigold text-ink transition-transform group-hover:scale-105">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold text-ink transition-transform group-hover:scale-105">
           <Play size={28} strokeWidth={1.75} aria-hidden="true" />
         </span>
       </span>
@@ -64,7 +64,7 @@ export function VideosSection() {
           <li key={v.id}>
             <button
               onClick={() => setCurrent(v)}
-              className={`flex w-full gap-3 rounded-panel border p-2 text-left transition-colors ${current.id === v.id ? 'border-spruce bg-mist' : 'border-line bg-paper hover:bg-mist'}`}
+              className={`flex w-full gap-3 rounded-panel border p-2 text-left transition-colors ${current.id === v.id ? 'border-navy bg-mist' : 'border-line bg-paper hover:bg-mist'}`}
             >
               <Thumb video={v} className="h-16 w-28 shrink-0 rounded-control object-cover" />
               <span>

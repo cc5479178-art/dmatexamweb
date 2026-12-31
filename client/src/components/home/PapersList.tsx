@@ -54,7 +54,7 @@ export function PapersList() {
               <p className="text-sm md:col-span-2">{p.questions} questions</p>
               <p className="font-mono text-sm tabular-nums md:col-span-1">{p.minutes ? `${p.minutes} min` : 'Untimed'}</p>
               <p className="text-sm md:col-span-1">{p.level}</p>
-              <p className={`text-sm font-bold md:col-span-1 ${p.price === 'Free' ? 'text-spruce' : 'text-ink'}`}>{p.price}</p>
+              <p className={`text-sm font-bold md:col-span-1 ${p.price === 'Free' ? 'text-navy' : 'text-ink'}`}>{p.price}</p>
               <div className="md:col-span-3 md:text-right">
                 {p.price === 'Free' ? (
                   <Link to="/mock-tests" className="btn-primary !min-h-10 !px-4 !text-sm">Start free</Link>

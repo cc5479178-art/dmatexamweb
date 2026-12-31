@@ -75,7 +75,7 @@ export function DatesSection() {
       <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {CENTRES.map((city) => (
           <li key={city} className="flex items-center gap-2 rounded-control bg-mist px-3 py-2 text-sm font-medium">
-            <MapPin size={16} strokeWidth={1.75} className="shrink-0 text-spruce" aria-hidden="true" />
+            <MapPin size={16} strokeWidth={1.75} className="shrink-0 text-navy" aria-hidden="true" />
             {city}
           </li>
         ))}

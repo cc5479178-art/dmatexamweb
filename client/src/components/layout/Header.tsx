@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { BrandLockup } from '../BrandMark';
+import { useAuth } from '../../lib/auth';
+
 const NAV = [
   { to: '/dmat-exam', label: 'dMAT exam' },
   { to: '/practice', label: 'Practice papers' },
@@ -14,6 +16,7 @@ const NAV = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -36,7 +39,7 @@ export function Header() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `text-[15px] font-medium transition-colors hover:text-spruce ${isActive ? 'text-spruce' : 'text-ink'}`
+                `text-[15px] font-medium transition-colors hover:text-navy ${isActive ? 'text-navy' : 'text-ink'}`
               }
             >
               {item.label}
@@ -44,9 +47,20 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden items-center gap-4 xl:flex">
-          <Link to="/login" className="text-[15px] font-bold text-spruce hover:text-spruce-deep">
-            Log in
-          </Link>
+          {user ? (
+            <>
+              <Link to="/dashboard" className="text-[15px] font-bold text-navy hover:text-navy-deep">
+                Dashboard
+              </Link>
+              <button onClick={logout} className="text-[15px] font-medium text-ink-soft hover:text-ink">
+                Sign out
+              </button>
+            </>
+          ) : (
+            <Link to="/login" className="text-[15px] font-bold text-navy hover:text-navy-deep">
+              Log in
+            </Link>
+          )}
           <Link to="/mock-tests" className="btn-primary !min-h-11 !px-4 !text-[15px]">
             Take the free mock
           </Link>
@@ -78,13 +92,34 @@ export function Header() {
               </li>
             ))}
             <li>
-              <Link
-                to="/login"
-                onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center border-b border-line text-lg font-medium text-ink"
-              >
-                Log in
-              </Link>
+              {user ? (
+                <>
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-12 items-center border-b border-line text-lg font-medium text-ink"
+                  >
+                    Dashboard
+                  </Link>
+                  <button
+                    onClick={() => {
+                      logout();
+                      setOpen(false);
+                    }}
+                    className="flex min-h-12 w-full items-center border-b border-line text-left text-lg font-medium text-ink"
+                  >
+                    Sign out
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-12 items-center border-b border-line text-lg font-medium text-ink"
+                >
+                  Log in
+                </Link>
+              )}
             </li>
             <li className="pt-4">
               <Link to="/mock-tests" onClick={() => setOpen(false)} className="btn-primary w-full">

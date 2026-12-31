@@ -66,7 +66,7 @@ export default function Home() {
       </Section>
 
       {/* Previous papers, answered honestly */}
-      <section className="bg-spruce-deep text-white">
+      <section className="bg-navy-deep text-white">
         <div className="container-site py-14 md:py-20">
           <h2 className="font-heading text-3xl font-bold text-white md:text-4xl">Looking for dMAT previous year papers?</h2>
           <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-white/80">
@@ -74,7 +74,7 @@ export default function Home() {
             solution for every question.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <Link to="/mock-tests" className="btn-marigold">Try a free paper</Link>
+            <Link to="/mock-tests" className="btn-gold">Try a free paper</Link>
             <a href={OFFICIAL_LINKS.booklet} target="_blank" rel="noopener noreferrer" className="btn border border-white/40 text-white hover:bg-white/10">
               Open the official booklet ↗
             </a>
@@ -97,7 +97,7 @@ export default function Home() {
           {TIPS.map((tip, i) => (
             <li key={tip.id}>
               <h3 className="font-heading text-xl font-bold">
-                <span className="mr-2 font-mono text-spruce">{i + 1}.</span>
+                <span className="mr-2 font-mono text-navy">{i + 1}.</span>
                 {tip.title}
               </h3>
               <p className="mt-2 leading-relaxed text-ink-soft">{tip.body}</p>

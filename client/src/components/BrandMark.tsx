@@ -21,9 +21,9 @@ export function BrandMark({ size = 40 }: { size?: number }) {
       role="img"
       aria-label={site.brandName}
     >
-      <rect width="48" height="48" rx="10" fill="#0B5D4B" />
+      <rect width="48" height="48" rx="10" fill="#1B3A5C" />
       <path d="M8 38 17 18l9 20" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
-      <path d="M22 29 31 9l9 20" fill="none" stroke="#F6B40E" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M22 29 31 9l9 20" fill="none" stroke="#F5B82E" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }

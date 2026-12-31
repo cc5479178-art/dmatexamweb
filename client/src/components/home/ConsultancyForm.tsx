@@ -38,7 +38,7 @@ export function ConsultancyForm() {
   if (status === 'success') {
     return (
       <div className="rounded-panel bg-mist p-6" role="status">
-        <CheckCircle2 size={28} strokeWidth={1.75} className="text-spruce" aria-hidden="true" />
+        <CheckCircle2 size={28} strokeWidth={1.75} className="text-navy" aria-hidden="true" />
         <h3 className="mt-3 font-heading text-xl font-bold">Request received</h3>
         <p className="mt-2">
           Thank you, {form.name.split(' ')[0]}. We will call you on {form.whatsapp} during working hours
@@ -78,7 +78,7 @@ export function ConsultancyForm() {
         <textarea id="cf-message" rows={4} maxLength={2000} value={form.message} onChange={(e) => update('message', e.target.value)} className="input" />
       </div>
       <div className="flex items-start gap-3">
-        <input id="cf-consent" type="checkbox" required checked={form.consent} onChange={(e) => update('consent', e.target.checked)} className="mt-1 h-5 w-5 accent-spruce" />
+        <input id="cf-consent" type="checkbox" required checked={form.consent} onChange={(e) => update('consent', e.target.checked)} className="mt-1 h-5 w-5 accent-navy" />
         <label htmlFor="cf-consent" className="text-sm">
           I agree to be contacted by Abroad Aspirants Consultancy about this enquiry.
         </label>

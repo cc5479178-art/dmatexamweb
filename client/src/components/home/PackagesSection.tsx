@@ -97,7 +97,7 @@ export function PackagesSection() {
             <div className="border-t border-line p-4">
               <ul className="space-y-1.5 text-sm">
                 {p.includes.map((item) => (
-                  <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-spruce">✓</span>{item}</li>
+                  <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-navy">✓</span>{item}</li>
                 ))}
               </ul>
               <div className="mt-4"><PackageAction slug={p.slug} action={p.action} full /></div>
