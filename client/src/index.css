@@ -4,17 +4,18 @@
 
 :root {
   --paper: #ffffff;
-  --mist: #f2f5f8;
-  --sky: #e3edf5;
-  --ink: #14273b;
-  --ink-soft: #4a5d73;
-  --navy: #1b3a5c;
-  --navy-deep: #12293f;
-  --coral: #d9483b;
-  --coral-dark: #b93a2e;
-  --gold: #f5b82e;
+  --mist: #fff9f2;
+  --sky: #eef5fa;
+  --lavender: #f4f1ff;
+  --ink: #15283b;
+  --ink-soft: #526477;
+  --navy: #142b45;
+  --navy-deep: #0b1b30;
+  --coral: #c84236;
+  --coral-dark: #a93229;
+  --gold: #e5b749;
   --signal: #b42318;
-  --line: #d8e1e8;
+  --line: #dce3e9;
   --control: #8296a8;
 }
 
@@ -27,22 +28,23 @@
     font-size: 16px;
     line-height: 1.6;
   }
-  @media (min-width: 768px) {
-    body {
-      font-size: 17px;
-    }
-  }
   h1,
   h2,
   h3,
   h4 {
     @apply font-heading text-ink;
     letter-spacing: -0.02em;
-    line-height: 1.12;
+    line-height: 1.15;
   }
   h1 {
-    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-size: clamp(2.125rem, 4vw, 3.25rem);
     line-height: 1.08;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.125rem);
+  }
+  h3 {
+    font-size: 1.375rem;
   }
   :focus-visible {
     outline: 3px solid var(--navy);
@@ -57,6 +59,9 @@
 @layer components {
   .container-site {
     @apply mx-auto w-full max-w-site px-4 md:px-6;
+  }
+  .section-pad {
+    @apply py-10 md:py-16;
   }
   .btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-5 text-base font-bold transition-transform duration-150 disabled:cursor-not-allowed disabled:opacity-50;
@@ -74,7 +79,7 @@
     @apply btn border border-control bg-paper text-ink hover:bg-mist;
   }
   .link {
-    @apply font-bold text-navy underline underline-offset-4 hover:text-navy-deep;
+    @apply font-bold text-navy underline underline-offset-4 hover:text-coral;
   }
   .panel {
     @apply rounded-panel border border-line bg-paper;
@@ -90,9 +95,26 @@
   }
   .texture-grid {
     background-image:
-      linear-gradient(to right, rgb(216 225 232 / 0.5) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(216 225 232 / 0.5) 1px, transparent 1px);
+      linear-gradient(to right, rgb(220 227 233 / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(220 227 233 / 0.5) 1px, transparent 1px);
     background-size: 24px 24px;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-menu;
+  }
+  .enter-soft {
+    animation: enterSoft 400ms ease both;
+  }
+}
+
+@keyframes enterSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

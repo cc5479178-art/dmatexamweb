@@ -7,6 +7,7 @@ export default {
         paper: 'var(--paper)',
         mist: 'var(--mist)',
         sky: 'var(--sky)',
+        lavender: 'var(--lavender)',
         ink: 'var(--ink)',
         'ink-soft': 'var(--ink-soft)',
         navy: 'var(--navy)',
@@ -19,19 +20,19 @@ export default {
         control: 'var(--control)',
       },
       fontFamily: {
-        heading: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
-        body: ['"Atkinson Hyperlegible Next"', 'system-ui', 'sans-serif'],
+        heading: ['Manrope', 'system-ui', 'sans-serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"Atkinson Hyperlegible Mono"', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
         site: '1240px',
       },
       boxShadow: {
-        menu: '0 12px 32px rgb(16 35 31 / .14)',
+        menu: '0 12px 32px rgb(21 40 59 / .14)',
       },
       borderRadius: {
-        control: '6px',
-        panel: '10px',
+        control: '8px',
+        panel: '12px',
       },
     },
   },

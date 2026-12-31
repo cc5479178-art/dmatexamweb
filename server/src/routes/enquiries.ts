@@ -23,14 +23,17 @@ function rateLimited(ip: string): boolean {
   return false;
 }
 
-const enquirySchema = z.object({
-  name: z.string().trim().min(2).max(80),
-  whatsapp: z.string().trim().regex(/^[0-9+\-\s]{8,15}$/, 'Invalid phone number'),
-  degree: z.string().trim().max(120).optional().default(''),
-  intake: z.string().trim().max(60).optional().default(''),
-  message: z.string().trim().max(2000).optional().default(''),
-  consent: z.literal(true, { errorMap: () => ({ message: 'Consent is required' }) }),
-});
+const enquirySchema = z
+  .object({
+    name: z.string().trim().min(2).max(80),
+    email: z.string().trim().email().max(120).optional().or(z.literal('')),
+    whatsapp: z.string().trim().regex(/^[0-9+\-\s]{8,15}$/, 'Invalid phone number').optional().or(z.literal('')),
+    degree: z.string().trim().max(120).optional().default(''),
+    intake: z.string().trim().max(60).optional().default(''),
+    message: z.string().trim().max(2000).optional().default(''),
+    consent: z.literal(true, { errorMap: () => ({ message: 'Consent is required' }) }),
+  })
+  .refine((d) => Boolean(d.email || d.whatsapp), { message: 'Provide an email or phone number' });
 
 enquiriesRouter.post('/', (req, res) => {
   const ip = req.ip ?? 'unknown';

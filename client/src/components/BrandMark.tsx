@@ -39,7 +39,7 @@ export function BrandLockup({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
         src={site.logoUrl}
         alt={site.brandName}
         height={40}
-        className="w-auto max-w-[180px] object-contain"
+        className="w-auto max-w-[140px] object-contain"
       />
     );
   }
