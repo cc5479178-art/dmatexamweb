@@ -21,6 +21,7 @@ import { SmartImage } from '../components/SmartImage';
 import { LearningPathSelector } from '../components/home/LearningPathSelector';
 import { QuestionOfTheDay } from '../components/home/QuestionOfTheDay';
 import { ResourceDiscovery } from '../components/home/ResourceDiscovery';
+import { Reveal } from '../components/motion/Reveal';
 import { RoadToGermany } from '../components/home/RoadToGermany';
 import { formatPrice } from '../data/packages';
 import { getPackages } from '../lib/catalog';
@@ -101,25 +102,34 @@ export default function Home() {
       {/* B. Campaign hero */}
       <section className="border-b border-line bg-mist">
         <div className="container-site grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
-          <div className="enter-soft">
-            <p className="mb-4 inline-block border-l-4 border-gold pl-3 text-sm font-bold tracking-wide text-navy">dMAT PREPARATION 2027</p>
-            <h1>Your Germany Dream Starts Here.</h1>
-            <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-soft">
+          <div>
+            <p className="enter-soft mb-4 inline-block border-l-4 border-gold pl-3 text-sm font-bold tracking-wide text-navy">dMAT PREPARATION 2027</p>
+            <h1 aria-label="Your Germany Dream Starts Here.">
+              {'Your Germany Dream Starts Here.'.split(' ').map((word, i, words) => (
+                <span key={word} aria-hidden="true" className="hero-word" style={{ animationDelay: `${120 + i * 70}ms` }}>
+                  {word}
+                  {i < words.length - 1 ? ' ' : ''}
+                </span>
+              ))}
+            </h1>
+            <p className="enter-soft mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-soft" style={{ animationDelay: '480ms' }}>
               Learn the concepts. Practise smarter. Walk into your dMAT with confidence.
             </p>
-            <div className="mt-6 flex flex-wrap gap-4">
+            <div className="enter-soft mt-6 flex flex-wrap gap-4" style={{ animationDelay: '560ms' }}>
               <Link to="/mock-tests" className="btn-primary">Start Learning for Free</Link>
               <Link to="/packages" className="btn-secondary">Explore dMAT Courses</Link>
             </div>
-            <p className="mt-4 text-sm text-ink-soft">Independent preparation · Learn at your own pace</p>
+            <p className="enter-soft mt-4 text-sm text-ink-soft" style={{ animationDelay: '640ms' }}>Independent preparation · Learn at your own pace</p>
           </div>
-          <div className="enter-soft relative" style={{ animationDelay: '120ms' }}>
-            <SmartImage
-              src="https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=1200&q=75"
-              alt="Student preparing with headphones in a library"
-              credit="Photo: Zoshua Colah, Unsplash (licensed stock, not a client student)"
-              className="overflow-hidden rounded-panel"
-            />
+          <div className="enter-soft relative" style={{ animationDelay: '200ms' }}>
+            <div className="ambient-drift">
+              <SmartImage
+                src="https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=1200&q=75"
+                alt="Student preparing with headphones in a library"
+                credit="Photo: Zoshua Colah, Unsplash (licensed stock, not a client student)"
+                className="overflow-hidden rounded-panel"
+              />
+            </div>
             <div className="absolute -left-3 top-4 rounded-panel bg-gold px-4 py-2 font-heading font-extrabold text-ink shadow-menu">
               2027 · dMAT Prep
             </div>
@@ -135,8 +145,9 @@ export default function Home() {
       {/* C. Course discovery */}
       <Section title="Find the right preparation for you" intro="Four clear paths. Pick the one that matches where you are today.">
         <div className="flex gap-4 overflow-x-auto pb-2 snap-x sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
-          {DISCOVERY.map((c) => (
-            <article key={c.title} className="card-hover flex min-w-[260px] snap-start flex-col rounded-panel border border-line bg-paper p-5 sm:min-w-0">
+          {DISCOVERY.map((c, i) => (
+            <Reveal key={c.title} variant="scale" delay={i * 60} className="min-w-[260px] snap-start sm:min-w-0">
+              <article className="card-hover flex h-full flex-col rounded-panel border border-line bg-paper p-5">
               <span className={`flex h-12 w-12 items-center justify-center rounded-panel ${c.color} text-navy`}>
                 <c.icon size={24} strokeWidth={1.75} aria-hidden="true" />
               </span>
@@ -145,7 +156,8 @@ export default function Home() {
                 {c.benefits.map((b) => <li key={b} className="flex gap-2"><span aria-hidden="true" className="text-coral">✓</span>{b}</li>)}
               </ul>
               <Link to={c.to} className="link mt-4 text-sm">{c.cta} →</Link>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </Section>

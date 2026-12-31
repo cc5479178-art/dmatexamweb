@@ -20,7 +20,9 @@ export function Layout() {
       <OfferTicker />
       <Header />
       <main id="main-content" className="flex-1">
-        <Outlet />
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
       <Footer />
     </div>

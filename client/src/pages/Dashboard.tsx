@@ -5,6 +5,7 @@ import { useAuth } from '../lib/auth';
 import { mockApi } from '../lib/mockApi';
 import { getDashboardData, getLastAttempt, removeBookmark, removeMistake, setDailyGoal } from '../lib/studentData';
 import { getMyEnquiries, type Enquiry } from '../lib/catalog';
+import { CountUp } from '../components/motion/CountUp';
 import { CHECKLIST_SEED } from '../data/dashboardDemo';
 import { TEST_DATES } from '../data/exam';
 
@@ -79,10 +80,10 @@ export default function DashboardPage() {
 
       <section aria-label="Your statistics" className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { label: 'Questions completed', value: String(data.questionsCompleted), icon: CheckCircle2 },
-          { label: 'Accuracy', value: data.accuracy === null ? 'Not yet' : `${data.accuracy}%`, icon: TrendingUp },
-          { label: 'Mocks taken', value: String(data.mocksTaken), icon: Flag },
-          { label: 'Study streak', value: `${data.streak} ${data.streak === 1 ? 'day' : 'days'}`, icon: Target },
+          { label: 'Questions completed', value: <CountUp value={data.questionsCompleted} />, icon: CheckCircle2 },
+          { label: 'Accuracy', value: data.accuracy === null ? 'Not yet' : <CountUp value={data.accuracy} format={(n) => `${n}%`} />, icon: TrendingUp },
+          { label: 'Mocks taken', value: <CountUp value={data.mocksTaken} />, icon: Flag },
+          { label: 'Study streak', value: <CountUp value={data.streak} format={(n) => `${n} ${n === 1 ? 'day' : 'days'}`} />, icon: Target },
         ].map((s) => (
           <div key={s.label} className="panel p-4">
             <s.icon size={20} strokeWidth={1.75} className="text-navy" aria-hidden="true" />
@@ -140,7 +141,7 @@ export default function DashboardPage() {
               <span className="font-mono font-bold text-ink">{data.todayCount} / {goal}</span>
             </div>
             <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={todayPct} aria-valuemin={0} aria-valuemax={100} aria-label="Today's goal progress">
-              <div className="h-full rounded-full bg-navy transition-all" style={{ width: `${todayPct}%` }} />
+              <div className="progress-fill h-full rounded-full bg-navy" style={{ transform: `scaleX(${todayPct / 100})` }} />
             </div>
           </div>
           <div className="mt-5 flex items-end justify-between gap-2" aria-label="Last seven days activity">
@@ -180,7 +181,7 @@ export default function DashboardPage() {
                     <span className="font-mono text-ink-soft">{t.correct}/{t.total} correct · {t.percent}%</span>
                   </div>
                   <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={t.percent} aria-valuemin={0} aria-valuemax={100} aria-label={`${t.topic} accuracy`}>
-                    <div className="h-full rounded-full bg-navy" style={{ width: `${t.percent}%` }} />
+                    <div className="progress-fill h-full rounded-full bg-navy" style={{ transform: `scaleX(${t.percent / 100})` }} />
                   </div>
                 </li>
               ))}
