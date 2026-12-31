@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { OFFICIAL_LINKS } from '../data/exam';
 
@@ -27,7 +28,7 @@ export default function PreviousYearPapers() {
         <a href={OFFICIAL_LINKS.booklet} target="_blank" rel="noopener noreferrer" className="btn-primary">
           Open the official free booklet ↗
         </a>
-        <a href="/practice" className="btn-secondary">Practice library</a>
+        <Link to="/practice" className="btn-secondary">Practice library</Link>
       </div>
     </div>
   );
