@@ -16,7 +16,7 @@ const SEGMENTS: Segment[] = [
     minutes: 25,
     tasks: '20 tasks',
     description: 'Visual patterns: position, rotation and colour changes.',
-    className: 'bg-spruce text-white',
+    className: 'bg-navy text-white',
   },
   {
     id: 'me',
@@ -24,7 +24,7 @@ const SEGMENTS: Segment[] = [
     minutes: 25,
     tasks: '20 tasks',
     description: 'Solve for unknowns using whole numbers.',
-    className: 'bg-spruce-deep text-white',
+    className: 'bg-navy-deep text-white',
   },
   {
     id: 'ls',
@@ -32,7 +32,7 @@ const SEGMENTS: Segment[] = [
     minutes: 25,
     tasks: '20 tasks',
     description: 'Grid logic: each letter appears once per row and column.',
-    className: 'bg-spruce text-white',
+    className: 'bg-navy text-white',
   },
   {
     id: 'break',
@@ -87,7 +87,7 @@ export function ExamTimeline() {
             aria-pressed={selected.id === s.id}
             className={`${s.className} flex min-h-24 flex-col justify-between p-3 text-left transition-transform duration-500 ${
               drawn ? 'scale-x-100' : 'scale-x-0'
-            } ${selected.id === s.id ? 'ring-2 ring-inset ring-marigold' : ''}`}
+            } ${selected.id === s.id ? 'ring-2 ring-inset ring-gold' : ''}`}
             style={{
               width: `${(s.minutes / TOTAL_MINUTES) * 100}%`,
               transformOrigin: 'left',
@@ -106,7 +106,7 @@ export function ExamTimeline() {
               onClick={() => setSelected(s)}
               aria-pressed={selected.id === s.id}
               className={`${s.className} flex min-h-12 w-full items-center justify-between rounded-control px-4 py-3 text-left ${
-                selected.id === s.id ? 'ring-2 ring-inset ring-marigold' : ''
+                selected.id === s.id ? 'ring-2 ring-inset ring-gold' : ''
               }`}
             >
               <span className="font-bold">{s.label}</span>
@@ -117,7 +117,7 @@ export function ExamTimeline() {
       </ol>
       <div className="mt-4 rounded-panel bg-mist p-5" aria-live="polite">
         <p className="font-heading text-lg font-bold">{active.label}</p>
-        <p className="mt-1 font-mono text-sm font-bold tabular-nums text-spruce">
+        <p className="mt-1 font-mono text-sm font-bold tabular-nums text-navy">
           {active.tasks} · {active.minutes} minutes
         </p>
         <p className="mt-2 text-ink-soft">{active.description}</p>

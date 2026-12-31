@@ -15,7 +15,7 @@ export default function NotFound() {
             row.map((cell, c) => (
               <span
                 key={`${r}-${c}`}
-                className={`flex h-14 w-14 items-center justify-center font-mono text-2xl font-bold ${cell === '?' ? 'bg-marigold text-ink' : 'bg-paper text-ink'}`}
+                className={`flex h-14 w-14 items-center justify-center font-mono text-2xl font-bold ${cell === '?' ? 'bg-gold text-ink' : 'bg-paper text-ink'}`}
               >
                 {cell}
               </span>

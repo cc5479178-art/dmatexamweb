@@ -8,7 +8,7 @@ export function FaqSection() {
         <details key={f.q} className="group px-5 py-4">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">
             {f.q}
-            <span aria-hidden="true" className="text-2xl font-normal text-spruce transition-transform group-open:rotate-45">+</span>
+            <span aria-hidden="true" className="text-2xl font-normal text-navy transition-transform group-open:rotate-45">+</span>
           </summary>
           <p className="mt-3 leading-relaxed text-ink-soft">{f.a}</p>
         </details>

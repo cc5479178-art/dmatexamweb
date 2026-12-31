@@ -77,7 +77,7 @@ export function QuestionTypes() {
               setShowAnswer(false);
             }}
             className={`min-h-12 rounded-control px-4 font-bold transition-colors ${
-              active === i ? 'bg-spruce text-white' : 'border border-control bg-paper text-ink hover:bg-mist'
+              active === i ? 'bg-navy text-white' : 'border border-control bg-paper text-ink hover:bg-mist'
             }`}
           >
             {t.label}
@@ -132,14 +132,14 @@ function FigureExample({ showAnswer }: { showAnswer: boolean }) {
   const frames = [0, 90, 180];
   return (
     <div>
-      <div className="flex items-center gap-3 text-spruce" aria-label="Sequence of a rotating triangle">
+      <div className="flex items-center gap-3 text-navy" aria-label="Sequence of a rotating triangle">
         {frames.map((r) => (
           <span key={r} className="rounded-control border border-line bg-paper p-2">
             <Triangle rotation={r} />
           </span>
         ))}
         <span aria-hidden="true">→</span>
-        <span className="rounded-control border-2 border-dashed border-marigold bg-paper p-2">
+        <span className="rounded-control border-2 border-dashed border-gold bg-paper p-2">
           {showAnswer ? <Triangle rotation={270} /> : <span className="flex h-11 w-11 items-center justify-center font-mono text-xl font-bold">?</span>}
         </span>
       </div>

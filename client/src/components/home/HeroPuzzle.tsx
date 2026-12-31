@@ -89,7 +89,7 @@ export function HeroPuzzle() {
                   cy="38"
                   r={RING_R}
                   fill="none"
-                  stroke={lowTime ? 'var(--signal)' : 'var(--spruce)'}
+                  stroke={lowTime ? 'var(--signal)' : 'var(--navy)'}
                   strokeWidth="5"
                   strokeLinecap="round"
                   strokeDasharray={RING_C}
@@ -120,7 +120,7 @@ export function HeroPuzzle() {
                   <div
                     key={`${r}-${c}`}
                     className={`flex h-12 w-12 items-center justify-center font-mono text-xl font-bold md:h-14 md:w-14 ${
-                      isQuestion ? 'bg-marigold text-ink' : 'bg-paper text-ink'
+                      isQuestion ? 'bg-gold text-ink' : 'bg-paper text-ink'
                     } ${solvedCell ? 'bg-sky' : ''}`}
                     style={{
                       animation: `settle 200ms ease both`,
@@ -146,8 +146,8 @@ export function HeroPuzzle() {
                   wrongLetter === letter
                     ? 'border-signal bg-signal text-white'
                     : stage === 'correct' && letter === ANSWER
-                      ? 'border-spruce bg-spruce text-white'
-                      : 'border-control bg-paper text-ink hover:border-spruce hover:bg-mist'
+                      ? 'border-navy bg-navy text-white'
+                      : 'border-control bg-paper text-ink hover:border-navy hover:bg-mist'
                 }`}
                 aria-label={`Choose letter ${letter}`}
               >
@@ -170,7 +170,7 @@ export function HeroPuzzle() {
             )}
             {stage === 'correct' && (
               <div className="rounded-control bg-mist p-4">
-                <p className="flex items-center gap-2 font-bold text-spruce">
+                <p className="flex items-center gap-2 font-bold text-navy">
                   <Check size={18} strokeWidth={2.25} /> Correct. You solved it in {timeTaken}s.
                 </p>
                 <p className="mt-2 leading-relaxed text-ink-soft">{EXPLANATION}</p>
@@ -249,7 +249,7 @@ function EquationPuzzle({ onBack, onDone }: { onBack: () => void; onDone: () => 
         )}
         {feedback === 'right' && (
           <div className="mt-3 rounded-control bg-mist p-4 text-sm">
-            <p className="font-bold text-spruce">Correct: A = 10, B = 16, C = 17.</p>
+            <p className="font-bold text-navy">Correct: A = 10, B = 16, C = 17.</p>
             <p className="mt-1 leading-relaxed text-ink-soft">
               C − B = 1 gives C = B + 1. Substituting into the other two equations gives A = 10,
               B = 16, C = 17, and all three check out.
