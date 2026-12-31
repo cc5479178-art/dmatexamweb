@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
+import { PaidItemsSection } from '../components/PaidItemsSection';
 import { OFFICIAL_LINKS } from '../data/exam';
 import { INDEPENDENT_RESOURCES } from '../data/resources';
 
@@ -51,6 +52,21 @@ export default function PracticePage() {
           ))}
         </ul>
       </section>
+
+      <div className="mt-10 space-y-10">
+        <PaidItemsSection
+          kind="paper"
+          title="Abroad Aspirants original paper packs"
+          intro="Original exam-style practice papers written and reviewed by our faculty. These are not official or previous year papers."
+          emptyText="No paid paper packs are published yet. Papers appear here only after the original questions exist and pass review."
+        />
+        <PaidItemsSection
+          kind="material"
+          title="Abroad Aspirants study materials"
+          intro="Notes, PDFs and planner materials created by our faculty for paid access."
+          emptyText="No paid study materials are published yet. Join a package waitlist and we will contact you when materials are ready."
+        />
+      </div>
 
       <section className="mt-10" aria-labelledby="original">
         <h2 id="original" className="font-heading text-2xl font-bold">Abroad Aspirants original practice</h2>

@@ -1,6 +1,8 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
-import { PACKAGES, formatPrice } from '../data/packages';
+import { formatPrice, type Package } from '../data/packages';
+import { getPackages } from '../lib/catalog';
+import { EnquiryButton } from '../components/EnquiryDialog';
 
 const FILTERS = [
   { value: 'all', label: 'All' },
@@ -17,20 +19,24 @@ const CATEGORY: Record<string, string> = {
   live: 'live',
 };
 
-export function PackageActionLink({ slug, action }: { slug: string; action: 'waitlist' | 'buy' | 'free' }) {
-  if (action === 'free') {
+export function PackageActionLink({ pkg }: { pkg: Package }) {
+  if (pkg.action === 'free') {
     return <Link to="/mock-tests" className="btn-primary !min-h-10 !px-4 !text-sm">Start free</Link>;
   }
-  if (action === 'waitlist') {
-    return <Link to={`/packages/${slug}`} className="btn-secondary !min-h-10 !px-4 !text-sm">Join the waitlist</Link>;
-  }
-  return <Link to={`/packages/${slug}`} className="btn-primary !min-h-10 !px-4 !text-sm">View package</Link>;
+  return (
+    <EnquiryButton
+      target={{ itemKey: `package:${pkg.slug}`, itemTitle: pkg.name, priceInr: pkg.priceInr }}
+      label={pkg.action === 'waitlist' ? 'Join the waitlist' : 'Enquire to buy'}
+      className="btn-primary !min-h-10 !px-4 !text-sm"
+    />
+  );
 }
 
 export default function PackagesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const type = FILTERS.some((f) => f.value === searchParams.get('type')) ? searchParams.get('type')! : 'all';
-  const filtered = type === 'all' ? PACKAGES : PACKAGES.filter((p) => CATEGORY[p.slug] === type);
+  const packages = getPackages();
+  const filtered = type === 'all' ? packages : packages.filter((p) => CATEGORY[p.slug] === type);
 
   return (
     <div className="container-site py-12">
@@ -53,7 +59,7 @@ export default function PackagesPage() {
       <p className="mt-3 text-sm text-ink-soft" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'package' : 'packages'} shown</p>
       <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {filtered.map((p) => (
-          <article key={p.slug} className="flex flex-col rounded-panel border border-line bg-paper p-6 transition-shadow hover:shadow-menu">
+          <article key={p.slug} className="card-hover flex flex-col rounded-panel border border-line bg-paper p-6">
             <h2 className="font-heading text-xl font-bold">{p.name}</h2>
             <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-navy">{formatPrice(p.priceInr)}</p>
             <p className="mt-2 text-sm text-ink-soft">{p.tagline}</p>
@@ -63,15 +69,16 @@ export default function PackagesPage() {
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
-              <PackageActionLink slug={p.slug} action={p.action} />
+              <PackageActionLink pkg={p} />
               <Link to={`/packages/${p.slug}`} className="link self-center text-sm">Details →</Link>
             </div>
           </article>
         ))}
       </div>
       <p className="mt-6 max-w-3xl text-sm text-ink-soft">
-        Prices are current catalog proposals pending owner confirmation. Online payment is not active yet;
-        until it is, enquiries are welcome and no charge is made. Free features are available to everyone.
+        Prices are current catalog proposals pending owner confirmation and can be edited by the academy admin.
+        Online payment is not active yet: use the enquiry button and we will contact you. No charge is made.
+        Free features are available to everyone.
       </p>
     </div>
   );

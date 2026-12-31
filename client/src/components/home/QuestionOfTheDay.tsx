@@ -115,7 +115,7 @@ export function QuestionOfTheDay() {
             setSaved(nowSaved);
           }}
           aria-pressed={saved}
-          className={`btn-secondary !min-h-10 !px-4 !text-sm ${saved ? '!border-gold !bg-gold/20' : ''}`}
+          className={`btn-secondary !min-h-10 !px-4 !text-sm ${saved ? '!border-gold !bg-gold' : ''}`}
         >
           <Bookmark size={16} strokeWidth={1.75} className={saved ? 'fill-gold text-gold' : ''} /> {saved ? 'Saved' : 'Save'}
         </button>

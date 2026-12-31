@@ -23,7 +23,8 @@ import { LearningPathSelector } from '../components/home/LearningPathSelector';
 import { QuestionOfTheDay } from '../components/home/QuestionOfTheDay';
 import { ResourceDiscovery } from '../components/home/ResourceDiscovery';
 import { RoadToGermany } from '../components/home/RoadToGermany';
-import { PACKAGES, formatPrice } from '../data/packages';
+import { formatPrice } from '../data/packages';
+import { getPackages } from '../lib/catalog';
 import { OFFICIAL_LINKS, nextTestDate, formatDate } from '../data/exam';
 import { site } from '../config/site';
 
@@ -92,7 +93,7 @@ const ROADMAP = [
 
 export default function Home() {
   const next = nextTestDate();
-  const featured = PACKAGES.filter((p) => ['free', 'mocks', 'complete'].includes(p.slug));
+  const featured = getPackages().filter((p) => ['free', 'mocks', 'complete'].includes(p.slug));
 
   return (
     <>

@@ -191,7 +191,7 @@ export default function ExamPlayer() {
             <button
               onClick={() => toggleFlag(q.id)}
               aria-pressed={flags.includes(q.id)}
-              className={`btn-secondary !min-h-11 !px-4 !text-sm ${flags.includes(q.id) ? '!border-gold !bg-gold/20' : ''}`}
+              className={`btn-secondary !min-h-11 !px-4 !text-sm ${flags.includes(q.id) ? '!border-gold !bg-gold' : ''}`}
             >
               <Flag size={16} strokeWidth={1.75} /> {flags.includes(q.id) ? 'Flagged' : 'Mark for review'}
             </button>
@@ -247,7 +247,7 @@ export default function ExamPlayer() {
       </div>
 
       {confirmOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(21_40_59/0.5)] p-4" role="dialog" aria-modal="true" aria-labelledby="submit-title">
           <div className="w-full max-w-md rounded-panel bg-paper p-6 shadow-menu">
             <h2 id="submit-title" className="font-heading text-xl font-bold">Submit your mock?</h2>
             <div className="mt-3 text-sm leading-relaxed">

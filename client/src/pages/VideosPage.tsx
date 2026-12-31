@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Play } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { PaidItemsSection } from '../components/PaidItemsSection';
 import {
   OFFICIAL_VIDEOS,
   OFFICIAL_WALKTHROUGHS_URL,
@@ -83,6 +84,15 @@ export default function VideosPage() {
           ))}
         </ul>
       </section>
+
+      <div className="mt-12">
+        <PaidItemsSection
+          kind="video"
+          title="Abroad Aspirants video course"
+          intro="Recorded lessons created by our faculty. These are our own paid lessons, separate from the free official and independent videos below."
+          emptyText="No paid academy video lessons are published yet. Recordings are being prepared; join the waitlist from the Video Course package and we will contact you."
+        />
+      </div>
 
       <section className="mt-12" aria-labelledby="community">
         <h2 id="community" className="font-heading text-2xl font-bold">Independent channels</h2>
