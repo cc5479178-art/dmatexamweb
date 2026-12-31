@@ -6,6 +6,7 @@ import { mockApi } from '../lib/mockApi';
 import { getDashboardData, getLastAttempt, removeBookmark, removeMistake, setDailyGoal } from '../lib/studentData';
 import { getMyEnquiries, type Enquiry } from '../lib/catalog';
 import { CountUp } from '../components/motion/CountUp';
+import { Badge } from '../components/ui/Badge';
 import { CHECKLIST_SEED } from '../data/dashboardDemo';
 import { TEST_DATES } from '../data/exam';
 
@@ -194,7 +195,7 @@ export default function DashboardPage() {
         <section aria-labelledby="mistakes" className="panel p-5">
           <div className="flex items-center justify-between">
             <h2 id="mistakes" className="font-heading text-lg font-bold text-ink">Mistake notebook</h2>
-            {data.mistakes.length > 0 && <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold text-coral">{data.mistakes.length} to review</span>}
+            {data.mistakes.length > 0 && <Badge variant="warning">{data.mistakes.length} to review</Badge>}
           </div>
           {data.mistakes.length === 0 ? (
             <p className="mt-4 rounded-lg border border-dashed border-control p-6 text-center text-sm text-ink-soft">No mistakes yet. Wrong answers from your mocks collect here for targeted retry.</p>
@@ -299,7 +300,7 @@ export default function DashboardPage() {
               <li key={e.id} className="rounded-lg border border-line p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-semibold text-ink">{e.itemTitle}</p>
-                  <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold capitalize text-ink">{e.status}</span>
+                  <Badge variant={e.status === 'new' ? 'info' : e.status === 'contacted' ? 'warning' : 'neutral'} className="capitalize">{e.status}</Badge>
                 </div>
                 <p className="mt-1 text-xs text-ink-soft">
                   Sent {new Date(e.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' })}. We will contact you at {e.email}.

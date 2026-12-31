@@ -67,13 +67,19 @@ const DIRECT_LINKS: NavItem[] = [{ label: 'Talk to an Expert', to: '/contact' }]
 function NavDropdown({ group }: { group: NavGroup }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLUListElement>(null);
+  const focusFirstOnOpen = useRef(false);
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        if (ref.current?.contains(document.activeElement)) buttonRef.current?.focus();
+      }
     };
     document.addEventListener('mousedown', onDoc);
     document.addEventListener('keydown', onKey);
@@ -83,11 +89,49 @@ function NavDropdown({ group }: { group: NavGroup }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (open && focusFirstOnOpen.current) {
+      focusFirstOnOpen.current = false;
+      menuRef.current?.querySelector<HTMLElement>('a')?.focus();
+    }
+  }, [open]);
+
+  function focusItem(delta: number) {
+    const items = Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a') ?? []);
+    if (items.length === 0) return;
+    const current = items.indexOf(document.activeElement as HTMLAnchorElement);
+    items[(current + delta + items.length) % items.length].focus();
+  }
+
+  function onButtonKeyDown(e: React.KeyboardEvent) {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      focusFirstOnOpen.current = true;
+      setOpen(true);
+    }
+  }
+
+  function onMenuKeyDown(e: React.KeyboardEvent) {
+    if (e.key === 'Escape') {
+      setOpen(false);
+      buttonRef.current?.focus();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      focusItem(1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      focusItem(-1);
+    }
+  }
+
   return (
     <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button
+        ref={buttonRef}
         onClick={() => setOpen((v) => !v)}
+        onKeyDown={onButtonKeyDown}
         aria-expanded={open}
+        aria-haspopup="true"
         className={`nav-underline flex min-h-11 items-center gap-1 text-sm font-medium text-ink hover:text-navy`}
       >
         {group.label}
@@ -95,7 +139,7 @@ function NavDropdown({ group }: { group: NavGroup }) {
       </button>
       {open && (
         <div className="absolute left-0 top-full z-50 w-72 rounded-panel border border-line bg-paper p-2 shadow-menu">
-          <ul>
+          <ul ref={menuRef} onKeyDown={onMenuKeyDown}>
             {group.items.map((item) => (
               <li key={item.label}>
                 {item.external ? (

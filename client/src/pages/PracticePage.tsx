@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PaidItemsSection } from '../components/PaidItemsSection';
+import { Badge } from '../components/ui/Badge';
 import { OFFICIAL_LINKS } from '../data/exam';
 import { INDEPENDENT_RESOURCES } from '../data/resources';
 
@@ -46,7 +47,7 @@ export default function PracticePage() {
             <li key={r.url} className="rounded-panel border border-line p-4">
               <p className="font-bold">{r.label}</p>
               <p className="mt-1 text-sm text-ink-soft">{r.publisher}</p>
-              <p className="mt-2 text-xs"><span className="rounded-control bg-sky px-2 py-1 font-bold text-navy">External · editor review required</span></p>
+              <p className="mt-2 text-xs"><Badge variant="info">External · editor review required</Badge></p>
               <a href={r.url} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-block text-sm">Visit publisher ↗</a>
             </li>
           ))}

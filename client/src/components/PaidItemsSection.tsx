@@ -1,6 +1,7 @@
 import { getPaidItems, PAID_KIND_LABELS, type PaidKind } from '../lib/catalog';
 import { formatPrice } from '../data/packages';
 import { EnquiryButton } from './EnquiryDialog';
+import { Badge } from './ui/Badge';
 
 export function PaidItemsSection({
   kind,
@@ -28,10 +29,10 @@ export function PaidItemsSection({
           {items.map((item) => (
             <li key={item.id} className="card-hover flex flex-col rounded-panel border border-line bg-paper p-5">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="rounded-control bg-sky px-2 py-1 font-bold text-navy">{PAID_KIND_LABELS[item.kind]}</span>
-                <span className={`rounded-control px-2 py-1 font-bold ${item.status === 'waitlist' ? 'bg-gold text-ink' : 'bg-mist text-ink'}`}>
+                <Badge variant="info">{PAID_KIND_LABELS[item.kind]}</Badge>
+                <Badge variant={item.status === 'waitlist' ? 'warning' : 'success'}>
                   {item.status === 'waitlist' ? 'Waitlist' : 'Enquiries open'}
-                </span>
+                </Badge>
               </div>
               <h3 className="mt-3 font-heading text-base font-bold">{item.title}</h3>
               <p className="mt-1 flex-1 text-sm text-ink-soft">{item.description}</p>

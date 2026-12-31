@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Play } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { PaidItemsSection } from '../components/PaidItemsSection';
+import { Badge } from '../components/ui/Badge';
 import {
   OFFICIAL_VIDEOS,
   OFFICIAL_WALKTHROUGHS_URL,
@@ -46,7 +47,7 @@ function VideoCard({ video }: { video: Video }) {
         <h2 className="font-heading text-base font-bold leading-snug">{video.title}</h2>
         <p className="mt-1 text-sm text-ink-soft">{video.channel} · {video.length}</p>
         <p className="mt-2 text-xs">
-          <span className="rounded-control bg-sky px-2 py-1 font-bold text-navy">External · editor review required</span>{' '}
+          <Badge variant="info">External · editor review required</Badge>{' '}
           <span className="text-ink-soft">{video.topic}{video.language ? ` · ${video.language}` : ''}</span>
         </p>
         <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-block text-sm">
