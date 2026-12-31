@@ -17,7 +17,7 @@ export function RoadToGermany() {
         {STEPS.map((step, i) => {
           const Icon = step.icon;
           const content = (
-            <span className="flex h-full items-center gap-3 rounded-panel border border-line bg-paper p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-menu">
+            <span className="card-hover flex h-full items-center gap-3 rounded-panel border border-line bg-paper p-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-sky text-navy">
                 <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
               </span>

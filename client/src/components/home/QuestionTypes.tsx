@@ -87,7 +87,7 @@ export function QuestionTypes() {
               setShowAnswer(false);
             }}
             className={`min-h-12 rounded-control px-4 font-bold transition-colors ${
-              active === i ? 'bg-navy text-white' : 'border border-control bg-paper text-ink hover:bg-mist'
+              active === i ? 'chip-active bg-navy text-white' : 'border border-control bg-paper text-ink hover:bg-mist'
             }`}
           >
             {t.label}

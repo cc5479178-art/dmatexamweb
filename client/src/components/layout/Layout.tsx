@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
+import { OfferTicker } from './OfferTicker';
 import { Footer } from './Footer';
 
 export function Layout() {
@@ -16,9 +17,12 @@ export function Layout() {
       >
         Skip to main content
       </a>
+      <OfferTicker />
       <Header />
       <main id="main-content" className="flex-1">
-        <Outlet />
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
       <Footer />
     </div>

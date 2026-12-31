@@ -50,7 +50,7 @@ export default function PackagesPage() {
             key={f.value}
             onClick={() => setSearchParams(f.value === 'all' ? {} : { type: f.value })}
             aria-pressed={type === f.value}
-            className={`min-h-10 rounded-control px-4 text-sm font-bold ${type === f.value ? 'bg-navy text-white' : 'border border-control bg-paper hover:bg-mist'}`}
+            className={`min-h-10 rounded-control px-4 text-sm font-bold ${type === f.value ? 'chip-active bg-navy text-white' : 'border border-control bg-paper hover:bg-mist'}`}
           >
             {f.label}
           </button>

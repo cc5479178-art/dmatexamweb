@@ -17,6 +17,8 @@ import {
   type PaidStatus,
 } from '../lib/catalog';
 import { formatPrice } from '../data/packages';
+import { getActiveCampaigns } from '../lib/campaigns';
+import { CampaignManager } from '../components/admin/CampaignManager';
 
 export function Forbidden() {
   return (
@@ -149,11 +151,12 @@ export default function Admin() {
         (localStorage demo) so you can try the full flow. Production needs a real database and payment provider.
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {[
           { label: 'Packages in catalog', value: String(packages.length) },
           { label: 'Paid content items', value: String(paidItems.length) },
           { label: 'New enquiries', value: String(newEnquiries) },
+          { label: 'Active campaigns', value: String(getActiveCampaigns().length) },
           { label: 'Verified paid orders', value: 'Not connected' },
         ].map((k) => (
           <div key={k.label} className="rounded-panel border border-line bg-paper p-5">
@@ -184,6 +187,8 @@ export default function Admin() {
           </table>
         </div>
       </section>
+
+      <CampaignManager onChanged={refresh} />
 
       <section aria-labelledby="admin-content" className="mt-10">
         <h2 id="admin-content" className="font-heading text-2xl font-bold">Paid content: videos, papers, mocks, study materials</h2>

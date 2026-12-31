@@ -98,6 +98,8 @@ export function ResourceDiscovery() {
     [query, type, topic, language, availability],
   );
 
+  const filterKey = JSON.stringify({ query, type, topic, language, availability });
+
   return (
     <div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -137,7 +139,7 @@ export function ResourceDiscovery() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-4 rounded-panel bg-mist p-6">
+        <div className="enter-soft mt-4 rounded-panel bg-mist p-6">
           <p className="font-bold">No resources match these filters.</p>
           <p className="mt-1 text-sm text-ink-soft">
             {availability === 'Paid'
@@ -149,9 +151,9 @@ export function ResourceDiscovery() {
           </button>
         </div>
       ) : (
-        <ul className="mt-4 divide-y divide-line rounded-panel border border-line">
-          {filtered.map((item) => (
-            <li key={`${item.type}-${item.title}`} className="flex flex-wrap items-center gap-3 p-4">
+        <ul key={filterKey} className="mt-4 divide-y divide-line rounded-panel border border-line">
+          {filtered.map((item, i) => (
+            <li key={`${item.type}-${item.title}`} className="enter-soft flex flex-wrap items-center gap-3 p-4" style={{ animationDelay: `${Math.min(i * 40, 300)}ms` }}>
               <span className="rounded-control bg-sky px-2 py-1 text-xs font-bold text-navy">{item.type}</span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold">{item.title}</p>

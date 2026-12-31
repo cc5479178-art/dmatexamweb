@@ -102,7 +102,7 @@ export default function VideosPage() {
               key={t}
               onClick={() => setTopic(t)}
               aria-pressed={topic === t}
-              className={`min-h-10 rounded-control px-4 text-sm font-bold ${topic === t ? 'bg-navy text-white' : 'border border-control bg-paper hover:bg-mist'}`}
+              className={`min-h-10 rounded-control px-4 text-sm font-bold ${topic === t ? 'chip-active bg-navy text-white' : 'border border-control bg-paper hover:bg-mist'}`}
             >
               {t}
             </button>

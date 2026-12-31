@@ -109,7 +109,16 @@ export default function ExamPlayer() {
     );
   }
   if (!attempt) {
-    return <div className="flex min-h-screen items-center justify-center bg-paper text-ink-soft" role="status">Loading your mock…</div>;
+    return (
+      <div className="min-h-screen bg-paper p-6" role="status" aria-label="Loading your mock">
+        <div className="mx-auto max-w-3xl space-y-4">
+          <div className="skeleton h-6 w-48 rounded-control" />
+          <div className="skeleton h-4 w-72 rounded-control" />
+          <div className="skeleton h-40 w-full rounded-panel" />
+          <span className="sr-only">Loading your mock…</span>
+        </div>
+      </div>
+    );
   }
 
   const q = attempt.questions[current];

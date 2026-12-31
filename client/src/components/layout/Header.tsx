@@ -88,7 +88,7 @@ function NavDropdown({ group }: { group: NavGroup }) {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex min-h-11 items-center gap-1 text-sm font-medium text-ink hover:text-navy"
+        className={`nav-underline flex min-h-11 items-center gap-1 text-sm font-medium text-ink hover:text-navy`}
       >
         {group.label}
         <ChevronDown size={15} strokeWidth={1.75} aria-hidden="true" className={open ? 'rotate-180 transition-transform' : 'transition-transform'} />
@@ -143,7 +143,13 @@ export function Header() {
         <nav className="hidden items-center gap-4 xl:flex" aria-label="Main">
           {GROUPS.map((g) => <NavDropdown key={g.label} group={g} />)}
           {DIRECT_LINKS.map((item) => (
-            <NavLink key={item.to} to={item.to} className="text-sm font-medium text-ink hover:text-navy">
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `nav-underline text-sm font-medium ${isActive ? 'is-active text-navy' : 'text-ink'}`
+              }
+            >
               {item.label}
             </NavLink>
           ))}

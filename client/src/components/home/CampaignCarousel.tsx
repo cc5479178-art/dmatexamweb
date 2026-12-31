@@ -216,7 +216,7 @@ export function CampaignCarousel() {
             <div
               key={slide.id}
               aria-hidden={!active}
-              className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] ${slideClass(i)} ${slide.theme}`}
+              className={`absolute inset-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] ${slideClass(i)} ${slide.theme}`}
             >
               <div key={`${i}-${active}`} className="grid h-full items-center gap-6 p-6 md:grid-cols-2 md:p-10">
                 <div>
