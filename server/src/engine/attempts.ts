@@ -37,12 +37,17 @@ export function getAttempt(id: string): Attempt | undefined {
   return attempts.get(id);
 }
 
+export interface SaveAttemptResult {
+  ok: boolean;
+  reason?: 'not-found' | 'submitted' | 'deadline';
+}
+
 export function saveAttempt(
   id: string,
   answers: Record<string, number>,
   flags: string[],
   now = Date.now(),
-): { ok: true } | { ok: false; reason: 'not-found' | 'submitted' | 'deadline' } {
+): SaveAttemptResult {
   const attempt = attempts.get(id);
   if (!attempt) return { ok: false, reason: 'not-found' };
   if (attempt.status === 'submitted') return { ok: false, reason: 'submitted' };
