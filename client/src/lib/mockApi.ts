@@ -65,4 +65,10 @@ export const mockApi = {
     request<{ ok: true }>(`/mock/attempts/${id}/answers`, { method: 'PUT', body: JSON.stringify({ answers, flags }) }),
   submitAttempt: (id: string) => request<{ result: MockResult }>(`/mock/attempts/${id}/submit`, { method: 'POST' }),
   getResult: (id: string) => request<{ result: MockResult }>(`/mock/attempts/${id}/result`),
+  getDailyQuestion: () => request<{ question: MockQuestion; date: string }>('/mock/daily-question'),
+  answerDailyQuestion: (questionId: string, choice: number) =>
+    request<{ correct: boolean; correctChoice: string; explanation: string }>('/mock/daily-question/answer', {
+      method: 'POST',
+      body: JSON.stringify({ questionId, choice }),
+    }),
 };

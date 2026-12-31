@@ -1,9 +1,45 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { MINI_MOCK } from '../data/bank.js';
+import { BANK_QUESTIONS, MINI_MOCK, getQuestion, publicQuestion } from '../data/bank.js';
 import { attemptPayload, getAttempt, saveAttempt, startAttempt, submitAttempt } from '../engine/attempts.js';
 
 export const mockRouter = Router();
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Deterministic daily question from the approved bank; answer keys stay server-side. */
+mockRouter.get('/daily-question', (_req, res) => {
+  const dayIndex = Math.floor(Date.now() / DAY_MS) % BANK_QUESTIONS.length;
+  const question = BANK_QUESTIONS[dayIndex];
+  res.json({ question: publicQuestion(question), date: new Date().toISOString().slice(0, 10) });
+});
+
+const dailyAnswerSchema = z.object({
+  questionId: z.string().min(1),
+  choice: z.number().int().nonnegative(),
+});
+
+mockRouter.post('/daily-question/answer', (req, res) => {
+  const parsed = dailyAnswerSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid answer payload' });
+    return;
+  }
+  const question = getQuestion(parsed.data.questionId);
+  if (!question) {
+    res.status(404).json({ error: 'Question not found' });
+    return;
+  }
+  if (parsed.data.choice >= question.choices.length) {
+    res.status(400).json({ error: 'Invalid choice' });
+    return;
+  }
+  res.json({
+    correct: parsed.data.choice === question.correctAnswer,
+    correctChoice: question.choices[question.correctAnswer],
+    explanation: question.explanation,
+  });
+});
 
 const saveSchema = z.object({
   answers: z.record(z.string(), z.number().int().nonnegative()).default({}),
