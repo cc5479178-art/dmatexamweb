@@ -33,6 +33,15 @@ export const VIDEOS: Video[] = [
 
 export const OFFICIAL_WALKTHROUGHS_URL = 'https://www.d-mat.de/en/dmat-in-india/';
 
+/** Official explainer videos published on d-mat.de. External links only. */
+export const OFFICIAL_VIDEOS = [
+  { label: 'General introduction', url: 'https://www.d-mat.de/wp-content/uploads/2026/09/260908_General-Introduction_dMAT.mp4' },
+  { label: 'Figure Sequences introduction', url: 'https://www.d-mat.de/wp-content/uploads/2026/09/260908_FS-dMAT-Introduction-2.mp4' },
+  { label: 'Mathematical Equations introduction', url: 'https://www.d-mat.de/wp-content/uploads/2026/09/260908_ME-Introduction_dMAT.mp4' },
+  { label: 'Latin Squares introduction', url: 'https://www.d-mat.de/wp-content/uploads/2026/09/260908_LQ-Introduction_dMAT-1.mp4' },
+  { label: 'General Academic Module introduction', url: 'https://www.d-mat.de/wp-content/uploads/2026/09/260908_Subject-Module-Introduction_dMAT.mp4' },
+];
+
 export function videoThumb(id: string): string {
   return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 }

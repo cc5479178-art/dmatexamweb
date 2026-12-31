@@ -14,7 +14,7 @@ export const DEMO_ACCOUNTS = [
 
 interface AuthContextValue {
   user: DemoUser | null;
-  login: (email: string, password: string) => { ok: boolean; error?: string };
+  login: (email: string, password: string) => { ok: boolean; error?: string; user?: DemoUser };
   logout: () => void;
 }
 
@@ -43,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const demoUser: DemoUser = { email: account.email, name: account.name, role: account.role };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(demoUser));
     setUser(demoUser);
-    return { ok: true };
+    return { ok: true, user: demoUser };
   }
 
   function logout() {

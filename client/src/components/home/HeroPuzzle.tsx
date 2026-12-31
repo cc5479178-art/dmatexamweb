@@ -70,6 +70,7 @@ export function HeroPuzzle() {
 
   return (
     <div className="texture-grid rounded-panel border border-line bg-paper p-5 shadow-menu md:p-6">
+      <p className="mb-3 text-xs font-bold text-ink-soft">Original sample · Core practice</p>
       {stage !== 'equation' && stage !== 'equation-done' ? (
         <>
           <div className="flex items-start justify-between gap-4">
@@ -119,7 +120,7 @@ export function HeroPuzzle() {
                 return (
                   <div
                     key={`${r}-${c}`}
-                    className={`flex h-12 w-12 items-center justify-center font-mono text-xl font-bold md:h-14 md:w-14 ${
+                    className={`flex h-11 w-11 items-center justify-center font-mono text-lg font-bold md:h-12 md:w-12 ${
                       isQuestion ? 'bg-gold text-ink' : 'bg-paper text-ink'
                     } ${solvedCell ? 'bg-sky' : ''}`}
                     style={{
@@ -180,7 +181,7 @@ export function HeroPuzzle() {
               </div>
             )}
             {stage === 'idle' && (
-              <p className="text-ink-soft">Tap a letter to start the 75 second clock.</p>
+              <p className="text-ink-soft">Tap a letter to start the practice timer. The 75 second count is the Core Module average pacing (20 tasks in 25 minutes), not an official exam clock.</p>
             )}
           </div>
         </>
