@@ -81,6 +81,7 @@ export function submitAttempt(id: string, now = Date.now()): { ok: true; result:
     return {
       id: qid,
       topic: question.topic,
+      prompt: question.prompt,
       correctAnswer: question.correctAnswer,
       correctChoice: question.choices[question.correctAnswer],
       givenAnswer: given,

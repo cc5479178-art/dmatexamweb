@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Lightbulb } from 'lucide-react';
+import { Bookmark, Lightbulb } from 'lucide-react';
 import { mockApi, type MockQuestion } from '../../lib/mockApi';
+import { useAuth } from '../../lib/auth';
+import { isBookmarked, recordDailyAnswer, toggleBookmark } from '../../lib/studentData';
 import { ShapeMatrix, ShapeSequence, Shape } from '../Shape';
 
 const TOPIC_LABELS: Record<string, string> = {
@@ -29,6 +31,13 @@ export function QuestionOfTheDay() {
   const [result, setResult] = useState<DailyResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
+  const { user } = useAuth();
+  const email = user?.email ?? 'guest';
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (question) setSaved(isBookmarked(email, question.id));
+  }, [question, email]);
 
   useEffect(() => {
     mockApi
@@ -46,6 +55,7 @@ export function QuestionOfTheDay() {
     try {
       const r = await mockApi.answerDailyQuestion(question.id, selected);
       setResult(r);
+      recordDailyAnswer(email, r.correct);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -99,6 +109,16 @@ export function QuestionOfTheDay() {
         })}
       </div>
       <div className="mt-4 flex flex-wrap gap-3">
+        <button
+          onClick={() => {
+            const nowSaved = toggleBookmark(email, { id: question.id, topic: question.topic, prompt: question.prompt, savedAt: Date.now() });
+            setSaved(nowSaved);
+          }}
+          aria-pressed={saved}
+          className={`btn-secondary !min-h-10 !px-4 !text-sm ${saved ? '!border-gold !bg-gold/20' : ''}`}
+        >
+          <Bookmark size={16} strokeWidth={1.75} className={saved ? 'fill-gold text-gold' : ''} /> {saved ? 'Saved' : 'Save'}
+        </button>
         <button onClick={() => setHintOpen((v) => !v)} aria-expanded={hintOpen} className="btn-secondary !min-h-10 !px-4 !text-sm">
           <Lightbulb size={16} strokeWidth={1.75} /> {hintOpen ? 'Hide hint' : 'Hint'}
         </button>
